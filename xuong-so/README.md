@@ -1,4 +1,4 @@
-# Xưởng Số
+# Quản lý nhân sự - Công ty Thuốc lá Thanh Hóa
 
 Đồ án thực tập: quản lý nhân sự, lô hàng và phát hiện hàng giả bằng mã QR.
 
