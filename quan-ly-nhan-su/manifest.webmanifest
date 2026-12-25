@@ -1,0 +1,62 @@
+{
+ "id": "./",
+ "name": "Quản lý nhân sự",
+ "short_name": "Nhân sự",
+ "description": "Đồ án thực tập: quản lý nhân sự, ca làm, nghỉ phép và phát hiện hàng giả bằng mã QR.",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0f5552",
+ "theme_color": "#15615a",
+ "icons": [
+  {
+   "src": "app-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "app-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "app-vien-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Chấm công",
+   "url": "./#cham-cong",
+   "icons": [
+    {
+     "src": "app-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Công việc",
+   "url": "./#cong-viec",
+   "icons": [
+    {
+     "src": "app-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Kiểm tra hàng giả",
+   "url": "./#kiem-tra",
+   "icons": [
+    {
+     "src": "app-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ]
+}

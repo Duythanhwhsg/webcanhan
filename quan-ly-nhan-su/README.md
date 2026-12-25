@@ -37,3 +37,7 @@ Tác giả: Nguyễn Duy Thanh, CNTT K26B, Trường Đại học Hồng Đức.
 - Mỗi CCCD chỉ tạo được một tài khoản. App chỉ lưu mã băm và 3 số cuối. Đây là đồ án mẫu, đừng nhập CCCD thật.
 - Dùng trên máy khác: Hồ sơ của tôi, bấm "Dùng trên thiết bị khác", quét mã rồi nhập mật khẩu.
 - Muốn các máy tự cập nhật cho nhau thì cần máy chủ: điền địa chỉ Firebase Realtime Database vào hằng `SYNC` trong `index.html`.
+
+## Tải app
+
+Trang tải: https://duythanhwhsg.github.io/webcanhan/quan-ly-nhan-su/tai-app/ (Android, iPhone, Windows, macOS, Linux). App Android tự lấy bản web mới nhất khi có mạng, và chạy bản kèm trong máy khi mất mạng.
