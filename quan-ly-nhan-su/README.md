@@ -30,3 +30,4 @@ Settings > Pages > Deploy from a branch > main, thư mục / (root) > Save.
 - jsQR 1.4.0 (Apache 2.0): đọc mã QR từ ảnh
 
 Tác giả: Nguyễn Duy Thanh, CNTT K26B, Trường Đại học Hồng Đức.
+- three.js (MIT): cảnh 3D ở trang đăng nhập
