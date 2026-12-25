@@ -1,6 +1,6 @@
 # Quản lý nhân sự - Công ty Thuốc lá Thanh Hóa
 
-Đồ án thực tập: quản lý nhân sự, lô hàng và phát hiện hàng giả bằng mã QR.
+Bản thử nghiệm: quản lý nhân sự, lô hàng và phát hiện hàng giả bằng mã QR.
 
 **Đây là bản mẫu của sinh viên, không phải hệ thống chính thức của Công ty TNHH MTV Thuốc lá Thanh Hóa.** Nhân viên, sản phẩm và số liệu đều là giả lập.
 
@@ -34,7 +34,7 @@ Tác giả: Nguyễn Duy Thanh, CNTT K26B, Trường Đại học Hồng Đức.
 
 ## Tài khoản và thiết bị
 
-- Mỗi CCCD chỉ tạo được một tài khoản. App chỉ lưu mã băm và 3 số cuối. Đây là đồ án mẫu, đừng nhập CCCD thật.
+- Mỗi CCCD chỉ tạo được một tài khoản. App chỉ lưu mã băm và 3 số cuối. Đây là bản thử nghiệm, đừng nhập CCCD thật.
 - Dùng trên máy khác: Hồ sơ của tôi, bấm "Dùng trên thiết bị khác", quét mã rồi nhập mật khẩu.
 - Muốn các máy tự cập nhật cho nhau thì cần máy chủ: điền địa chỉ Firebase Realtime Database vào hằng `SYNC` trong `index.html`.
 

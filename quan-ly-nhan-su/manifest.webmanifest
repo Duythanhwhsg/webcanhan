@@ -2,7 +2,7 @@
  "id": "./",
  "name": "Quản lý nhân sự",
  "short_name": "Nhân sự",
- "description": "Đồ án thực tập: quản lý nhân sự, ca làm, nghỉ phép và phát hiện hàng giả bằng mã QR.",
+ "description": "Bản thử nghiệm: quản lý nhân sự, ca làm, nghỉ phép và phát hiện hàng giả bằng mã QR.",
  "lang": "vi",
  "start_url": "./",
  "scope": "./",
