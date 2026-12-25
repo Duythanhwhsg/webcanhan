@@ -199,6 +199,9 @@ dialog p.num{color:light-dark(#0f6259,#ffe3a8);text-shadow:0.5px 1px 0 light-dar
 /* mật khẩu, lưu tài khoản */
 .pw{position:relative;display:block}.pw input{padding-right:52px}.mat{position:absolute;inset:0 0 0 auto;width:48px;min-height:44px;border:0;background:none;color:var(--mute);display:grid;place-items:center;border-radius:9px}.mat svg{width:24px!important;height:24px!important;max-width:none!important;margin:0!important;order:0!important;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:none}.mat:hover{color:var(--ink)}.mat[aria-pressed=true]{color:light-dark(#0f6259,#ffe3a8)}.mat[aria-pressed=true] .gach{display:none}
 .ck{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}.ck input{width:22px;min-height:22px;height:22px;flex:none;accent-color:#17625b;box-shadow:none}.panel .tb{background:var(--soft);padding:12px 14px;border-radius:9px;color:var(--ink)}.nho .btn{flex:0 1 auto;overflow-wrap:anywhere}
+/* quét QR đăng nhập */
+.cam{display:flex;align-items:center;justify-content:center;gap:10px}.login .cam svg{width:26px;height:26px;margin:0;order:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.quet{display:grid;gap:14px}.khung{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#04211e;box-shadow:inset 0 0 0 1px #ffffff26,0 4px 0 #0a373359;max-height:56dvh;justify-self:center;width:min(100%,56dvh)}.khung[hidden]{display:none}.khung video{width:100%;height:100%;object-fit:cover;display:block}.khung i{position:absolute;inset:9%;border:4px solid #f3c56d;border-radius:18px;pointer-events:none}.khung span{position:absolute;inset:auto 0 0;text-align:center;color:#fff;background:#04211eb3;padding:8px;font-size:14px}
 </style>
 <div class="sub"><nav class="wrap" id="sub" aria-label="Mục con" style="display:flex"></nav></div>
 <main id="app"></main>
@@ -418,7 +421,7 @@ const faceSvg=k=>`<svg viewBox="0 0 64 64" aria-hidden="true"><clipPath id="fc-$
 const SEES={gd:'xem toàn bộ và kết nối nhân sự',ql:'cấp tài khoản, phân quyền, xem nhật ký',ns:'hồ sơ, xếp ca, nghỉ phép, duyệt đăng ký',ks:'lô hàng, tem QR, cảnh báo hàng giả',cn:'hồ sơ, ca làm và nghỉ phép của mình'};
 const LOGIN=()=>`<div class="hero login pic"><div class="scn" data-scn><picture><source media="(min-width:821px)" srcset="canh-3d-rong.jpg"><img src="canh-3d.jpg" alt="Mô hình 3D cầu Hàm Rồng bắc qua sông Mã, phía sau là mặt trống đồng, bên bờ là nhà máy"></picture></div><div class="wrap"><div class="ten" aria-hidden="true">Quản lý nhân sự</div><form class="panel" id="login" novalidate><h1>Đăng nhập</h1>${U.tk?`<p class="tb">Nhập mật khẩu của <b>${esc(U.tk.u)}</b> để mở tài khoản này trên máy đang dùng.</p>`:''}${U.kb?`<p class="tb">Đăng nhập hoặc đăng ký để kết bạn với <b>${esc(U.kb.n)}</b>.</p>`:''}
   <label for="lu">Tên đăng nhập<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" value="${esc(u0())}"></label>${saved().length>1?`<div class="row nho">${saved().map(u=>`<button type="button" class="btn" data-nho="${esc(u)}">${esc(u)}</button>`).join('')}</div>`:''}<label for="lp">Mật khẩu<input type="password" id="lp" autocomplete="current-password" maxlength="80"></label>
-  <label class="ck" for="lm"><input type="checkbox" id="lm" checked>Lưu tài khoản trên máy này</label><p class="err" id="lgerr" role="alert"></p><button class="btn go">Đăng nhập</button><button type="button" class="btn" data-reg="1">Đăng ký tài khoản</button><div class="try"><h2>Dùng thử theo vai trò</h2><div class="demo">${[['giamdoc','gd'],['quantri','ql'],['nhansu','ns'],['kiemsoat','ks'],['congnhan','cn']].map(([u,k])=>`<button type="button" data-demo="${u}" data-role="${k}" aria-pressed="false">${faceSvg(k)}<span>${ROLE[k]}</span></button>`).join('')}</div><p id="sees" role="status">Chọn một vai trò để vào thử.</p></div></form></div></div>`;
+  <label class="ck" for="lm"><input type="checkbox" id="lm" checked>Lưu tài khoản trên máy này</label><p class="err" id="lgerr" role="alert"></p><button class="btn go">Đăng nhập</button><button type="button" class="btn cam" data-quet><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Quét QR để đăng nhập</button><button type="button" class="btn" data-reg="1">Đăng ký tài khoản</button><div class="try"><h2>Dùng thử theo vai trò</h2><div class="demo">${[['giamdoc','gd'],['quantri','ql'],['nhansu','ns'],['kiemsoat','ks'],['congnhan','cn']].map(([u,k])=>`<button type="button" data-demo="${u}" data-role="${k}" aria-pressed="false">${faceSvg(k)}<span>${ROLE[k]}</span></button>`).join('')}</div><p id="sees" role="status">Chọn một vai trò để vào thử.</p></div></form></div></div>`;
 // Ngày sinh: ba ô chọn, năm từ người vừa đủ 18 tuổi lùi về 1940
 const adult=()=>{const d=new Date();d.setFullYear(d.getFullYear()-18);return iso(d)};
 const dobField=(id,label,v='')=>{const[y,m,d]=(v||'--').split('-'),top=Math.max(new Date().getFullYear()-18,+y||0),n=(a,b)=>Array.from({length:b-a+1},(_,i)=>[p2(a+i),a+i]);
@@ -739,7 +742,24 @@ const lib=()=>window.jsQR?Promise.resolve():new Promise((y,n)=>{const e=document
 async function readQR(f,box,done){const er=m=>{if($(box))$(box).textContent=m};er('');try{await lib()}catch{return er('Không tải được bộ đọc QR. Hãy nhập mã bằng tay.')}
   let b;try{b=await createImageBitmap(f)}catch{return er('Không mở được ảnh này. Hãy dùng ảnh JPG hoặc PNG.')}
   const z=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,b.width*z);c.height=Math.max(1,b.height*z);const g=c.getContext('2d');g.drawImage(b,0,0,c.width,c.height);
-  const o=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(!o?.data)return er('Không thấy mã QR trong ảnh. Chụp gần hơn và đủ sáng rồi thử lại.');done(o.data.slice(0,600))}
+  const o=jsQR(g.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(!o?.data)return er('Không thấy mã QR trong ảnh. Chụp gần hơn và đủ sáng rồi thử lại.');done(o.data.slice(0,2e4))}
+// ---- Quét QR đăng nhập bằng camera ----
+let camS=null;const camOff=()=>{camS?.getTracks().forEach(t=>t.stop());camS=null};
+// Trả về true khi đã xử lý xong mã; false thì camera quét tiếp
+function gotQR(x){const i=x.indexOf('#'),h=i<0?'':x.slice(i),er=m=>{if($('#qerr'))$('#qerr').textContent=m},k=readTk(h);
+  if(k){U.tk=k;U.reg='';dlg.close();render();$('#lp')?.focus();return true}
+  const o=readKb(h),a=o&&S.acc.find(y=>y.e===o.id);if(a){dlg.close();$('#lu').value=a.u;$('#lp').value='';$('#lp').focus();toast('Nhập mật khẩu của '+a.u+' để đăng nhập.');return true}
+  er(o?'Đây là QR kết bạn. Trên máy 1, vào Hồ sơ của tôi, bấm "Dùng trên thiết bị khác" để lấy mã đăng nhập.':'Đây không phải mã đăng nhập của app này.');return false}
+async function quet(){camOff();dlg.innerHTML=`<div class="quet"><h2>Quét QR đăng nhập</h2><p class="mute">Trên máy 1: mở Hồ sơ của tôi, bấm "Dùng trên thiết bị khác", nhập mật khẩu để hiện mã.</p><div class="khung" id="qk"><video id="qv" muted playsinline autoplay aria-label="Hình từ camera"></video><i></i><span id="qs">Đang mở camera…</span></div><p class="err" id="qerr" role="alert"></p><div class="row eq">${fileBtn('qf','Chọn ảnh QR')}<button class="btn" data-close>Đóng</button></div></div>`;dlg.showModal();
+  const er=m=>{if($('#qerr')){$('#qerr').textContent=m;$('#qk').hidden=true}};
+  $('#qf').onchange=e=>{if(e.target.files[0])readQR(e.target.files[0],'#qerr',gotQR);e.target.value=''};
+  if(!navigator.mediaDevices?.getUserMedia)return er('Trình duyệt này không mở được camera. Hãy mở link bằng Chrome hoặc Safari, hoặc chọn ảnh QR.');
+  let st;try{[st]=await Promise.all([navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}}),lib()])}
+  catch(e){return er(e?.name==='NotAllowedError'?'Camera đang bị chặn. Hãy cho phép trang này dùng camera trong cài đặt trình duyệt, hoặc chọn ảnh QR.':e?.name==='NotFoundError'?'Máy này không có camera. Hãy chọn ảnh QR.':'Không mở được camera. Hãy đóng ứng dụng khác đang dùng camera rồi thử lại, hoặc chọn ảnh QR.')}
+  const v=$('#qv');if(!v||!dlg.open)return st.getTracks().forEach(t=>t.stop());
+  camS=st;v.srcObject=st;v.play().catch(()=>{});$('#qs').textContent='Đưa mã vào giữa khung';const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});let old='',lan=0;
+  const nhin=()=>{if(camS!==st||!v.isConnected)return;if(v.videoWidth){const n=Math.min(v.videoWidth,v.videoHeight),w=Math.min(n,lan++%2?1000:700);c.width=c.height=w;g.drawImage(v,(v.videoWidth-n)/2,(v.videoHeight-n)/2,n,n,0,0,w,w);const o=jsQR(g.getImageData(0,0,w,w).data,w,w,{inversionAttempts:'dontInvert'});if(o?.data&&o.data!==old){old=o.data;if(gotQR(old))return camOff()}}setTimeout(nhin,120)};nhin()}
+dlg.addEventListener('close',camOff);document.addEventListener('visibilitychange',()=>{if(document.hidden&&camS){camOff();if(dlg.open)dlg.close()}});
 // ---- Sự kiện ----
 document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;const D=b.dataset;
   if('close'in D)dlg.close();
@@ -754,6 +774,7 @@ document.addEventListener('click',v=>{const b=v.target.closest('button');if(!b)r
     else if(D.act==='duyet'&&l.k==='nam'&&days(l.a,l.b)>left(e))toast(`${e.n} chỉ còn ${left(e)} ngày phép năm, chưa thể duyệt.`);
     else if(!canOk(l)||!boss())return;else if(D.act==='tuchoi')reply('tuchoi',e.n,re=>Object.assign(S.lv.find(y=>y.id===l.id),{s:'tuchoi',re}));
     else change(()=>l.s=D.act,`Đã duyệt đơn của ${e.n}`)}
+  else if('quet'in D)quet();
   else if('nho'in D){$('#lu').value=D.nho;$('#lp').value='';$('#lp').focus()}
   else if('demo'in D){$('#lu').value=D.demo;$('#lp').value=DEMO;document.querySelectorAll('[data-demo]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sees').innerHTML=`<b>${ROLE[D.role]}</b>: ${SEES[D.role]}. Bấm Đăng nhập để vào.`}
   else if('rf'in D){U.rf=D.rf;render()}
