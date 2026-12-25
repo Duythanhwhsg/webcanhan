@@ -31,3 +31,9 @@ Settings > Pages > Deploy from a branch > main, thư mục / (root) > Save.
 
 Tác giả: Nguyễn Duy Thanh, CNTT K26B, Trường Đại học Hồng Đức.
 - three.js (MIT): cảnh 3D ở trang đăng nhập
+
+## Tài khoản và thiết bị
+
+- Mỗi CCCD chỉ tạo được một tài khoản. App chỉ lưu mã băm và 3 số cuối. Đây là đồ án mẫu, đừng nhập CCCD thật.
+- Dùng trên máy khác: Hồ sơ của tôi, bấm "Dùng trên thiết bị khác", quét mã rồi nhập mật khẩu.
+- Muốn các máy tự cập nhật cho nhau thì cần máy chủ: điền địa chỉ Firebase Realtime Database vào hằng `SYNC` trong `index.html`.
