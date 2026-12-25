@@ -1,5 +1,5 @@
 // Giữ app chạy được khi mất mạng. Có mạng thì luôn lấy trang mới nhất
-const C='qlns-52a7b9d525',L=["index.html", "qrcode.min.js", "jsQR.js", "canh-3d.js", "canh-3d.jpg", "canh-3d-rong.jpg", "app-192.png", "app-512.png"];
+const C='qlns-2ad853e427',L=["index.html", "qrcode.min.js", "jsQR.js", "canh-3d.js", "canh-3d.jpg", "canh-3d-rong.jpg", "app-192.png", "app-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./',...L.slice(1)].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('qlns-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);const goc=new URL('./',location).pathname;if(q.method!=='GET'||u.pathname.startsWith(goc+'tai-app/'))return;

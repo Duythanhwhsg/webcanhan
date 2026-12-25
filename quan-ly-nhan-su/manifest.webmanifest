@@ -7,6 +7,19 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "launch_handler": {
+  "client_mode": [
+   "focus-existing",
+   "auto"
+  ]
+ },
+ "prefer_related_applications": false,
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://duythanhwhsg.github.io/webcanhan/quan-ly-nhan-su/manifest.webmanifest"
+  }
+ ],
  "background_color": "#0f5552",
  "theme_color": "#15615a",
  "icons": [

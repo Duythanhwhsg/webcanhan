@@ -16,9 +16,9 @@ main{padding-block:44px 20px;display:grid;gap:22px;grid-template-columns:repeat(
 </style></head><body>
 <header><div class="w"><div class="dau"><img src="../app-192.png" alt="Biểu tượng app"><h1>Tải app Quản lý nhân sự</h1><p id="goi">Có bản cho điện thoại và máy tính.</p><a class="b v" id="nut" href="#ds">Chọn thiết bị</a><small style="color:#d5e5e1">Đồ án thực tập của Nguyễn Duy Thanh, không phải app chính thức của công ty. Dữ liệu là giả lập.</small></div></div></header>
 <main class="w" id="ds">
-<section class="o" id="and"><h2>Android</h2><small>Cài từ Chrome, hoặc dùng file APK, 1,0 MB</small><ol><li>Mở app bằng Chrome.</li><li>Bấm nút ba chấm, chọn Thêm vào màn hình chính, rồi Cài đặt.</li></ol><div style="display:grid;gap:12px"><a class="b" data-cai href="../">Mở app để cài</a><a class="b" href="quan-ly-nhan-su.apk" download>Tải file APK</a></div></section>
+<section class="o" id="and"><h2>Android</h2><small>Cài từ Chrome, hoặc dùng file APK, 1,0 MB</small><ol><li>Bấm Tải app, rồi bấm Cài đặt.</li><li>Không hiện hộp cài: bấm nút ba chấm của Chrome, chọn Thêm vào màn hình chính.</li></ol><div style="display:grid;gap:12px"><a class="b" data-cai href="../">Mở app để cài</a><a class="b" href="quan-ly-nhan-su.apk" download>Tải file APK</a></div></section>
 <section class="o" id="ios"><h2>iPhone, iPad</h2><small>Cài từ Safari, không cần file</small><ol><li>Bấm nút dưới để mở app bằng Safari.</li><li>Bấm nút Chia sẻ.</li><li>Chọn Thêm vào MH chính, rồi bấm Thêm.</li></ol><a class="b" href="../">Mở app để cài</a></section>
-<section class="o" id="win"><h2>Windows</h2><small>Cài từ trình duyệt, không tải file nên không bị chặn</small><ol><li>Chrome: mở app, bấm biểu tượng cài đặt ở cuối thanh địa chỉ, rồi bấm Cài đặt.</li><li>Không thấy biểu tượng: bấm nút ba chấm, chọn Truyền, lưu và chia sẻ, rồi Cài đặt trang dưới dạng ứng dụng.</li><li>Edge: mở app, bấm nút ba chấm, chọn Ứng dụng, rồi Cài đặt trang này dưới dạng ứng dụng.</li></ol><a class="b" data-cai href="../">Mở app để cài</a></section>
+<section class="o" id="win"><h2>Windows</h2><small>Cài từ trình duyệt, không tải file nên không bị chặn</small><ol><li>Bấm Tải app, rồi bấm Cài đặt trong hộp vừa hiện. App mở ra luôn.</li><li>Không hiện hộp cài: bấm nút ba chấm của trình duyệt. Chrome chọn Truyền, lưu và chia sẻ, Edge chọn Ứng dụng, rồi Cài đặt trang dưới dạng ứng dụng.</li></ol><a class="b" data-cai href="../">Mở app để cài</a></section>
 <section class="o" id="mac"><h2>macOS</h2><small>Cài từ trình duyệt, không cần file</small><ol><li>Chrome: mở app, bấm biểu tượng cài đặt ở cuối thanh địa chỉ, rồi bấm Cài đặt.</li><li>Safari: mở app, vào menu Tệp, chọn Thêm vào Dock.</li></ol><a class="b" data-cai href="../">Mở app để cài</a></section>
 <section class="o" id="lin"><h2>Linux</h2><small>Gói .deb, 0,2 MB, Ubuntu và Debian</small><ol><li>Mở file bằng trình cài phần mềm.</li><li>Hoặc chạy: sudo apt install ./quan-ly-nhan-su-linux.deb</li></ol><a class="b" href="quan-ly-nhan-su-linux.deb" download>Tải cho Linux</a></section>
 <section class="o"><h2>Không muốn cài</h2><small>Mọi thiết bị có trình duyệt</small><p>Mở thẳng trên web, dùng đủ tính năng như bản cài.</p><a class="b" href="../">Mở bản web</a></section>
@@ -27,9 +27,16 @@ main{padding-block:44px 20px;display:grid;gap:22px;grid-template-columns:repeat(
 <script>
 const u=navigator.userAgent,k=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android/.test(u)?'and':/Windows/.test(u)?'win':/Macintosh/.test(u)?'mac':/Linux/.test(u)?'lin':'',o=document.getElementById(k);
 if(o){const a=o.querySelector('a'),n=document.getElementById('nut');o.classList.add('day');document.getElementById('ds').prepend(o);document.getElementById('goi').textContent='Bạn đang dùng '+o.querySelector('h2').textContent+'.';n.textContent=a.textContent;n.href=a.getAttribute('href');if(a.hasAttribute('download'))n.download='';if(k==='ios'&&!/Zalo|FBAN|FBAV|Messenger|TikTok/i.test(u))n.href='#ds',n.textContent='Xem cách cài'}
-// Trình duyệt cho cài thẳng thì các nút chuyển thành Cài ngay
+// Một chạm: bấm nút là mở hộp Cài đặt của trình duyệt. Không hỗ trợ thì chỉ xuống phần hướng dẫn
 let e0=null;if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
-const nut=()=>[...document.querySelectorAll('[data-cai]'),...(k==='and'||k==='win'||k==='mac'||k==='lin'?[document.getElementById('nut')]:[])];
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();e0=e;nut().forEach(a=>{a.textContent='Cài ngay';a.removeAttribute('download')})});
-document.addEventListener('click',async v=>{const a=v.target.closest('a');if(!e0||!nut().includes(a))return;v.preventDefault();const e=e0;e0=null;e.prompt();const o=(await e.userChoice).outcome;nut().forEach(a=>{a.href='../';a.textContent=o==='accepted'?'Đã cài app':'Mở app để cài'})});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();e0=e});
+const trong=/Zalo|FBAN|FBAV|Messenger|Instagram|TikTok|; wv\)/i.test(u),nh=document.getElementById('goi'),nuts=k&&k!=='ios'?[document.getElementById('nut'),o.querySelector('[data-cai]')].filter(Boolean):[];
+nuts.forEach(a=>{a.textContent='Tải app';a.removeAttribute('download');a.href='#'+k});
+addEventListener('appinstalled',()=>{nh.textContent=k==='and'?'Đã cài xong. Mở app từ màn hình chính.':'Đã cài xong, app đang mở trong cửa sổ riêng.';nuts.forEach(a=>a.textContent='Đã cài')});
+document.addEventListener('click',async v=>{const a=v.target.closest('a');if(!nuts.includes(a))return;v.preventDefault();a.textContent='Đang chuẩn bị…';let kq='Tải app';
+  try{if((await navigator.getInstalledRelatedApps?.().catch(()=>[])||[]).length){nh.textContent=k==='and'?'App đã có trên máy. Mở từ màn hình chính.':'App đã có trên máy. Mở từ menu Start, tìm "Quản lý nhân sự".';return}
+    for(let i=0;i<25&&!e0;i++)await new Promise(y=>setTimeout(y,100));
+    if(!e0||trong)throw 0;const e=e0;await e.prompt();e0=null;const c=(await e.userChoice).outcome;if(c==='accepted'){kq='Đã cài';nh.textContent='Đang cài app…'}else nh.textContent='Bạn chưa cài. Bấm Tải app khi muốn cài lại.'}
+  catch{nh.textContent=trong?'Hãy mở link này bằng Chrome rồi bấm lại.':'Trình duyệt chưa cho cài tự động. Làm theo các bước bên dưới, không dùng cửa sổ ẩn danh.';o.scrollIntoView({behavior:'smooth',block:'center'})}
+  finally{if(a.textContent==='Đang chuẩn bị…')a.textContent=kq}});
 </script></body></html>
