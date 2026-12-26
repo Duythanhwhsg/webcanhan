@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Video hướng dẫn, app Quản lý nhân sự</title><meta name="description" content="Video hướng dẫn dùng app Quản lý nhân sự cho Giám đốc, Công nhân, Nhân sự, Kiểm soát sản phẩm và Quản trị."><meta name="theme-color" content="#15615a"><link rel="icon" href="../app-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#dfe8e3,#071614);--bg:light-dark(#fff,#0f2623);--ink:light-dark(#122b28,#e8f1ee);--mute:light-dark(#4d625d,#a9c0ba);--edge:light-dark(#b9c8c1,#0a1c1a)}
+*{box-sizing:border-box;margin:0}body{background:var(--pg);color:var(--ink);font:17px/1.55 "Be Vietnam Pro",system-ui,sans-serif}.w{max-width:1000px;margin:auto;padding:0 max(18px,env(safe-area-inset-left)) 40px}
+header{background:linear-gradient(#15615a,#0d4540);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;margin-bottom:26px;box-shadow:0 3px 0 #072d29}header .w{padding-bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font:800 clamp(26px,6vw,40px)/1.15 "Saira Semi Condensed","Be Vietnam Pro",sans-serif;color:#fff3d6}h2{font:800 28px/1.2 "Saira Semi Condensed","Be Vietnam Pro",sans-serif}
+.v{flex:none;color:#2b2000;background:linear-gradient(#f2c165,#dc9f3a);border-radius:11px;min-height:44px;padding:8px 18px;font-weight:600;text-decoration:none;display:flex;align-items:center;box-shadow:0 4px 0 #94641a}
+.g{display:grid;gap:26px}@media(min-width:800px){.g{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.g video{order:2;position:sticky;top:20px}}
+video{width:100%;max-width:400px;max-height:78vh;aspect-ratio:9/16;margin:auto;display:block;background:#0e4a45;border-radius:18px;box-shadow:0 5px 0 var(--edge)}
+.ds{display:grid;gap:10px;margin-top:16px}.ds button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px 18px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;text-align:left;cursor:pointer;box-shadow:0 4px 0 var(--edge)}.ds small{display:block;font-weight:400;color:var(--mute);font-size:15px}.ds span:last-child{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:500}.ds [aria-pressed=true]{background:linear-gradient(#1c7a6c,#0f5a50);color:#fff;box-shadow:0 4px 0 #072d29}.ds [aria-pressed=true] :is(small,span){color:#fff}.ds button:active{transform:translateY(3px)}:focus-visible{outline:3px solid #e0a84a;outline-offset:3px}p{color:var(--mute);margin-top:18px}
+</style></head><body><header><div class="w"><h1>Video hướng dẫn</h1><a class="v" href="../">Mở app</a></div></header>
+<main class="w g"><video id="v" controls playsinline preload="metadata"></video><div><h2>Chọn vị trí của bạn</h2><div class="ds" id="ds"></div><p>Hình trong video quay từ app bản 2.1, dùng dữ liệu giả lập. App do Nguyễn Duy Thanh làm, không phải app chính thức của công ty.</p></div></main>
+<script>
+const D=[["moi", "bat-dau", "Bắt đầu", "Đổi màu, đăng ký, kết bạn, đổi máy", "1:16"], ["gd", "giam-doc", "Giám đốc", "Theo dõi, giao việc, duyệt đơn", "0:50"], ["cn", "cong-nhan", "Công nhân", "Xem ca, chấm công, xin phép", "0:51"], ["ns", "nhan-su", "Nhân sự", "Hồ sơ, xếp ca, bảng công", "0:39"], ["ks", "kiem-soat", "Kiểm soát sản phẩm", "Kiểm tra mã, cảnh báo, tem QR", "0:33"], ["ql", "quan-tri", "Quản trị", "Tài khoản, sao lưu, nhật ký", "0:28"]],v=document.getElementById('v'),ds=document.getElementById('ds');
+ds.innerHTML=D.map(x=>`<button type="button" data-k="${x[0]}"><span>${x[2]}<small>${x[3]}</small></span><span>${x[4]}</span></button>`).join('');
+function mo(k,chay){const x=D.find(y=>y[0]===k)||D[0];v.src=x[1]+'.mp4';v.poster=x[1]+'.jpg';ds.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===x[0]));if(chay)v.play().catch(()=>{})}
+ds.onclick=e=>{const b=e.target.closest('button');if(b){history.replaceState(null,'','#'+b.dataset.k);mo(b.dataset.k,1);if(innerWidth<800)v.scrollIntoView({behavior:'smooth',block:'center'})}};
+addEventListener('hashchange',()=>mo(location.hash.slice(1)));mo(location.hash.slice(1));
+</script></body></html>
