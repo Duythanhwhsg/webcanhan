@@ -344,6 +344,12 @@ const cap=id=>{const e=S.emp.find(x=>x.id===id&&x.own),a=e&&S.acc.find(x=>x.e===
 const dau=id=>{const v=S.av?.[id];return JSON.stringify(cap(id))+(v?JSON.stringify(v).length+String(v.sq).slice(-60):'')};
 function stamp(){for(const e of S.emp)if(e.own){const c=dau(e.id);if(mtc[e.id]!==undefined&&mtc[e.id]!==c)(S.mt??={})[e.id]=Date.now();mtc[e.id]=c}}
 // Nhận gói về máy. Dữ liệu lạ bị loại, vai trò luôn là Công nhân. Trả về câu lỗi hoặc ''
+// Tài khoản lấy từ đám mây đã được chứng minh bằng mật khẩu và là chủ duy nhất của CCCD, tên đăng nhập.
+// Tài khoản khác trên máy bị trùng thì giữ nguyên dữ liệu, chỉ bỏ CCCD hoặc đổi tên đăng nhập
+function nhuong(o){const id=o?.emp?.id,u=o?.acc?.u,cc=o?.emp?.cc;let t='';
+  if(cc)for(const x of S.emp)if(x.cc===cc&&x.id!==id){const b=S.acc.find(y=>y.e===x.id);delete x.cc;delete x.c3;if(b)delete b.rk;t=`CCCD này thuộc tài khoản ${u}, nên đã gỡ khỏi tài khoản cũ ${b?b.u:x.n} trên máy.`}
+  const at=S.acc.find(x=>x.u===u);if(at&&at.e!==id){let n=u.slice(0,25)+'.cu',i=2;while(S.acc.some(x=>x.u===n))n=u.slice(0,24)+'.cu'+i++;at.u=n;t=`Tài khoản cũ trùng tên trên máy đã đổi thành ${n}.`}
+  if(t){note('Đám mây',t);setTimeout(()=>toast(t),1500)}}
 function merge(c,t,force){const D=x=>/^\d{4}-\d\d-\d\d$/.test(x),tx=(x,n)=>String(x??'').slice(0,n),e=c?.emp,a=c?.acc,id=e?.id;
   if(!Number.isInteger(id)||id<1e5||!/^[a-z0-9._]{3,30}$/.test(a?.u)||!/^[0-9a-f]{64}$/.test(a.h)||!to(e))return'Dữ liệu tài khoản bị thiếu hoặc đã bị sửa.';
   const at=S.acc.find(x=>x.u===a.u);if(at&&at.e!==id)return'Tên đăng nhập này đã thuộc tài khoản khác trên máy.';
@@ -366,7 +372,7 @@ function merge(c,t,force){const D=x=>/^\d{4}-\d\d-\d\d$/.test(x),tx=(x,n)=>Strin
 const zip=async(b,un)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new(un?DecompressionStream:CompressionStream)('deflate-raw'))).arrayBuffer()),u64=b=>b64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ud=x=>un64(x.replace(/-/g,'+').replace(/_/g,'/'));
 async function pack(id,key,salt,them){const iv=rnd(12),d=await zip(new TextEncoder().encode(JSON.stringify({t:S.mt?.[id]||Date.now(),...cap(id),...them})));return u64(salt)+'.'+u64(iv)+'.'+u64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,d)))}
 async function unpack(p,pw,key){const[s,i,d]=p.split('.').map(ud);try{const o=JSON.parse(new TextDecoder().decode(await zip(await crypto.subtle.decrypt({name:'AES-GCM',iv:i},key||await aes(pw,s),d),1)));return o&&typeof o==='object'?o:null}catch{return null}}
-const linkDn=u=>APP+'#dn-'+u+'-'+sig('dn|'+u),readDn=h=>{const m=/^#dn-([a-z0-9._]{3,30})-(\w{4})$/.exec(h);return m&&sig('dn|'+m[1])===m[2]?m[1]:''};
+const linkDn=(u,k)=>APP+'#dn-'+u+'-'+sig('dn|'+u)+(k?'~'+k:''),readDn=h=>{const m=/^#dn-([a-z0-9._]{3,30})-(\w{4})(?:~([\w-]{22}))?$/.exec(h);return m&&sig('dn|'+m[1])===m[2]?{u:m[1],k:m[3]||''}:null};
 const readTk=h=>{const m=/^#tk-([a-z0-9._]{3,30})~([\w-]+\.[\w-]+\.[\w-]+)$/.exec(h);return m&&h.length<2e4?{u:m[1],p:m[2]}:null};
 // ---- Đám mây ----
 // Máy chủ chỉ giữ gói đã mã hóa bằng mật khẩu. ck là khóa của người đang đăng nhập, sinh từ mật khẩu, giữ trong tab này
@@ -382,7 +388,7 @@ async function ghi(u){const a=S.acc.find(x=>x.u===u),id=a?.e,e=emp(id);if(!e?.ow
   if(q.loi)return q.loi;dat(id,q.v,t);return'ok'}
 // Nhận bản mới. Trả về 'ok', 'sai' (mật khẩu đã đổi), 'khong' hoặc 'mang'
 async function nhan(u,k){const a=S.acc.find(x=>x.u===u);let q;try{q=await net('tk_mo',{i:await cid(u),p:k.p,b:a&&S.cv?.[a.e]||0})}catch{return'mang'}if(q.loi)return q.loi;if(!q.c)return'ok';
-  const o=await unpack(q.c,'',await rawK(ud(k.k)));if(!o||o.acc?.u!==u)return'hong';const moi=!a||o.t>(S.mt?.[a.e]||0),m=merge(o,o.t);if(m)return m;const id=o.emp.id;if(moi)dat(id,q.v,o.t);else{(S.cv??={})[id]=q.v;luu0()}return moi?'moi':'ok'}
+  const o=await unpack(q.c,'',await rawK(ud(k.k)));if(!o||o.acc?.u!==u)return'hong';const moi=!a||a.e!==o.emp?.id||o.t>(S.mt?.[a.e]||0);nhuong(o);const m=merge(o,o.t);if(m)return m;const id=o.emp.id;if(moi)dat(id,q.v,o.t);else{(S.cv??={})[id]=q.v;luu0()}return moi?'moi':'ok'}
 const ranh=()=>!dlg.open&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName);
 async function dongBo(){const a=acc();if(!SYNC||!ck||a?.u!==ck.u||!emp(a.e)?.own||dangGhi||navigator.onLine===false)return;dangGhi=1;try{let k='ok',id=a.e;
   if(ban(id)){k=await ghi(a.u);if(k==='cu'){k=await nhan(a.u,ck);if(k==='moi')ranh()&&render();else if(k==='ok')k=await ghi(a.u)}}
@@ -394,6 +400,14 @@ async function openCloud(u,pw){const a=S.acc.find(x=>x.u===u);if(!SYNC||a&&!emp(
   if(r==='sai'&&a&&a.h===await hash(pw,a.salt)){ck=k;const g=await ghi(u);if(g==='cu')return'Mật khẩu đã đổi trên thiết bị khác. Hãy dùng mật khẩu mới.'}
   if(!a&&r==='mang')return'Máy này chưa có tài khoản đó và chưa kết nối được đám mây. Kiểm tra mạng rồi thử lại.';if(r==='sai'&&!a)return saiMk(u);if(r==='khong'&&!a&&U.dn===u)return'Tài khoản '+u+' chưa có trên đám mây. Trên máy đã đăng ký, hãy mở app khi có mạng rồi lấy mã mới.';if(r==='nhieu'&&!a)return'Nhập sai quá nhiều lần. Thử lại sau 15 phút.';if(!a&&!['moi','ok','sai','khong'].includes(r))return r==='hong'?'Không mở được tài khoản trên đám mây.':r;nhoCk(k);return''}
 const traCc=async(h,cc)=>{try{const q=await net('tk_cccd',{cc:h});if(q.loi)return q;if(!q.r)return{loi:'trong'};const k=await rawK(await ccKey(cc,ud(q.r.s))),d=async x=>new TextDecoder().decode(await dec(k,x));return{u:await d(q.r.n),p:await d(q.r.m)}}catch(e){return{loi:typeof e==='number'||e?.name==='TypeError'||/Timeout|Abort/.test(e?.name)?'mang':'khong'}}};
+// Mã vào thẳng: khóa ngẫu nhiên nằm trong QR, máy chủ chỉ giữ gói đã khóa và xóa ngay khi có máy nhận
+const bamMa=async k=>hex(await crypto.subtle.digest('SHA-256',chu('vao|'+k)));
+async function taoMa(u){if(!SYNC||ck?.u!==u)return null;try{const K=rnd(16),k=u64(K),m=await bamMa(k),q=await net('tk_tao',{i:await cid(u),p:ck.p,m,g:await enc(await rawK(K),chu(JSON.stringify(ck)))});return q.loi?null:{k,m,het:Date.now()+q.giay*1e3}}catch{return null}}
+// Máy 2: nhận mã rồi vào thẳng. Trả về true nếu đã vào, false thì hỏi mật khẩu
+async function vaoBangMa({u,k}){if(!SYNC||!k)return false;try{const q=await net('tk_vao',{m:await bamMa(k)});if(!q.g)return false;const c=JSON.parse(new TextDecoder().decode(await dec(await rawK(ud(k)),q.g)));if(c.u!==u||typeof c.k!=='string'||typeof c.p!=='string')return false;
+  const x=await nhan(u,c);if(!['ok','moi'].includes(x))return false;const a=S.acc.find(y=>y.u===u);if(!a||!a.on||a.lk>Date.now())return false;if(ses)setSes();nhoCk({u,s:c.s,k:c.k,p:c.p});vaoApp(a,u,'Đăng nhập bằng mã QR');toast('Đã đăng nhập '+u+' bằng mã QR.');return true}catch{return false}}
+const hoiMk=(u,t)=>{if(acc()){setSes();U.role='';U.me=0}U.dn=u;U.tk=null;U.reg='';render();$('#lp')?.focus();toast(t)};
+let dangVao=0;async function nhanMa(o){if(dangVao)return;dangVao=1;try{if(await vaoBangMa(o))return;hoiMk(o.u,o.k?'Mã đã dùng hoặc quá 10 phút. Nhập mật khẩu của '+o.u+', hoặc lấy mã mới.':'Nhập mật khẩu của '+o.u+' để đăng nhập.')}finally{dangVao=0}}
 if(SYNC){setInterval(()=>document.hidden||dongBo(),2e4);document.addEventListener('visibilitychange',()=>document.hidden||dongBo());addEventListener('online',dongBo)}
 // Hai tab cùng mở: nhận dữ liệu mới của tab kia thay vì ghi đè
 addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{S=JSON.parse(e.newValue)}catch{return}for(const x of S.emp)if(x.own)mtc[x.id]=dau(x.id);if(acc()&&!dlg.open&&!/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName))render()});
@@ -782,7 +796,7 @@ const keepPw=(u,p)=>{if(window.PasswordCredential&&isSecureContext&&(!$('#lm')||
 const saiMk=u=>`Mật khẩu của ${u} không đúng. Bấm biểu tượng con mắt để soát từng chữ, hoặc bấm "Quên tên đăng nhập hoặc mật khẩu" rồi nhập CCCD.`;
 async function signIn(u,p){const er=m=>{if($('#lgerr'))$('#lgerr').textContent=m};if(!u||!p)return er('Nhập tên đăng nhập và mật khẩu.');er('');
   if(U.tk?.u===u){const o=await unpack(U.tk.p,p);// Mã không mở được thì vẫn thử với đám mây, vì mã có thể cũ hoặc bị cắt
-    const m=!o?'':o.acc?.u===u?merge(o,o.t):'';if(m)return er(m);U.tk=null;U.dn=u;if(o)save()}
+    const m=!o?'':o.acc?.u===u?merge(o,o.t):'';if(m&&!SYNC)return er(m);U.tk=null;U.dn=u;if(o&&!m)save()}
   const lm=await openCloud(u,p);if(lm)return er(lm);
   const a=S.acc.find(x=>x.u===u),bad='Tên đăng nhập hoặc mật khẩu không đúng.';
   if(a?.lk>Date.now())return er(`Tài khoản tạm khóa do nhập sai nhiều lần. Thử lại sau ${Math.ceil((a.lk-Date.now())/6e4)} phút.`);
@@ -790,7 +804,8 @@ async function signIn(u,p){const er=m=>{if($('#lgerr'))$('#lgerr').textContent=m
   const h=await hash(p,a?.salt||'x');
   if(!a||h!==a.h){if(a){a.f=(a.f||0)+1;if(a.f>=5){a.f=0;a.lk=Date.now()+LOCK;note(u,'Tạm khóa 5 phút do nhập sai mật khẩu 5 lần');return er('Nhập sai 5 lần. Tài khoản tạm khóa 5 phút.')}note(u,'Đăng nhập sai mật khẩu')}return er(a&&emp(a.e)?.own?saiMk(u):bad)}
   if(!a.on)return er('Tài khoản đã bị khóa. Liên hệ quản trị.');if(a.rk&&(!a.rk.m||!a.rk.n))a.rk=await rkFill(a.rk,p,u);
-  remember(u,!$('#lm')||$('#lm').checked);if(!['quantri','giamdoc','nhansu','kiemsoat','congnhan'].includes(u)||p!==DEMO)keepPw(u,p);a.f=0;a.lk=0;a.last=Date.now();U.reg='';setSes(u);note(wname(a),'Đăng nhập');U.dn='';if(location.hash)history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0);openKb()}
+  if(!['quantri','giamdoc','nhansu','kiemsoat','congnhan'].includes(u)||p!==DEMO)keepPw(u,p);vaoApp(a,u,'Đăng nhập')}
+function vaoApp(a,u,ghiChu){remember(u,!$('#lm')||$('#lm').checked);a.f=0;a.lk=0;a.last=Date.now();U.reg='';setSes(u);note(wname(a),ghiChu);U.dn='';U.tk=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);render();scrollTo(0,0);openKb()}
 async function newPw(){const a=acc(),[o,n,m]=['p0','p1','p2'].map(i=>$('#'+i).value),er=t=>{if($('#perr'))$('#perr').textContent=t};
   if(!a.h)Object.assign(a,await secret(DEMO));if(await hash(o,a.salt)!==a.h)return er('Mật khẩu hiện tại không đúng.');const w=weak(n,a.u);if(w)return er(w);if(n===o)return er('Mật khẩu mới phải khác mật khẩu hiện tại.');if(n!==m)return er('Hai lần nhập mật khẩu mới chưa khớp.');
   const k=await secret(n);k.rk=a.rk&&await rkPass(a.rk,o,n,a.u);if(SYNC&&emp(a.e)?.own)nhoCk(await ckMake(a.u,n));if(dlg.open)dlg.close();dlg.innerHTML='';change(()=>Object.assign(S.acc.find(x=>x.u===a.u),k,{tmp:0}),'Đã đổi mật khẩu',1)}
@@ -882,7 +897,7 @@ xp(v){const[k,i]=v.split('|');if(k==='nghi')return location.hash='nghi-phep';con
 av(){suaAnh()},
 async tk(){const a=acc(),e=emp(U.me);if(!e?.own)return;
   if(SYNC&&ban(e.id)&&ck){dlg.innerHTML='<h2>Dùng trên thiết bị khác</h2><p style="margin-top:12px" id="tkw">Đang lưu lên đám mây…</p>';dlg.showModal();await dongBo();if(!$('#tkw'))return;dlg.close()}
-  if(SYNC&&!ban(e.id))return hienMa(linkDn(a.u),1);
+  if(SYNC&&!ban(e.id)){dlg.innerHTML='<h2>Dùng trên thiết bị khác</h2><p style="margin-top:12px" id="tkw">Đang tạo mã…</p>';dlg.showModal();const m=await taoMa(a.u);if(!$('#tkw'))return;return hienMa(linkDn(a.u,m?.k),1,m)}
   dlg.innerHTML=`<form id="tkf" novalidate><h2>Dùng trên thiết bị khác</h2><p>Nhập mật khẩu để tạo mã. Trên máy kia, quét mã rồi nhập lại mật khẩu này.</p><input type="text" autocomplete="username" value="${esc(a.u)}" hidden><label for="tp">Mật khẩu<input type="password" id="tp" autocomplete="current-password"></label><p class="err" id="tkerr" role="alert"></p><div class="row"><button class="btn go">Tạo mã</button><button type="button" class="btn" data-close>Đóng</button></div></form>`;dlg.showModal();
   $('#tkf').onsubmit=async v=>{v.preventDefault();const p=$('#tp').value;if(await hash(p,a.salt)!==a.h)return $('#tkerr').textContent='Mật khẩu không đúng.';const salt=rnd(16),link=APP+'#tk-'+a.u+'~'+await pack(U.me,await aes(p,salt),salt);if(!$('#tkf'))return;dlg.close();hienMa(link,0)}},
 the(id){if(!emp(+id)||!seen(emp(+id)))return;dlg.innerHTML=`<h2 style="margin-bottom:16px">Thẻ nhân viên</h2>${badge(+id)}<p class="mute" style="margin-top:14px">Quét bằng camera điện thoại để kết bạn.</p>${nutThe(+id)}<div class="row" style="margin-top:12px"><button class="btn" data-close>Đóng</button></div>`;dlg.showModal();drawBadges()},
@@ -938,21 +953,23 @@ async function caiApp(b){const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test
   if($('#caiq'))new QRCode($('#caiq'),{text:APP+'tai-app/',width:400,height:400,correctLevel:QRCode.CorrectLevel.M});
   if($('#caib'))$('#caib').onclick=async()=>{dlg.close();caiNgay()}}
 // Hộp mã QR đăng nhập: lưu ảnh, chia sẻ. ngan=1 là mã ngắn, máy kia lấy dữ liệu từ đám mây
-function hienMa(link,ngan){const e=emp(U.me);dlg.innerHTML=`<div class="maqr"><h2>Quét bằng máy kia</h2><div class="qrb" id="tq"></div><p>Trên máy kia bấm <b>Quét QR để đăng nhập</b>, rồi nhập mật khẩu của bạn.</p><div class="luoi"><button class="btn go" id="ta">Lưu ảnh QR</button><button class="btn" id="ts">Chia sẻ</button><button class="btn" id="tc">Sao chép link</button><button class="btn" data-close>Đóng</button></div><p class="mute"><small>${ngan?'Mã không chứa mật khẩu. Hai máy tự cập nhật cho nhau.':'Máy kia nhận dữ liệu tính đến lúc này, trừ ảnh đại diện.'} Chỉ gửi cho chính bạn.</small></p></div>`;dlg.showModal();
+function hienMa(link,ngan,ma){const e=emp(U.me);dlg.innerHTML=`<div class="maqr"><h2>Quét bằng máy kia</h2><div class="qrb" id="tq"></div><p>Trên máy kia bấm <b>Quét QR để đăng nhập</b>${ma?'. Quét xong vào thẳng app.':', rồi nhập mật khẩu của bạn.'}</p><div class="luoi"><button class="btn go" id="ta">Lưu ảnh QR</button><button class="btn" id="ts">Chia sẻ</button><button class="btn" id="tc">Sao chép link</button><button class="btn" data-close>Đóng</button></div><p class="mute"><small>${ma?'Mã dùng một lần, trong 10 phút. Sau đó máy kia phải nhập mật khẩu. Đừng gửi cho người khác, ai quét trước là vào được tài khoản của bạn.':(ngan?'Mã không chứa mật khẩu.':'Máy kia nhận dữ liệu tính đến lúc này, trừ ảnh đại diện.')+' Chỉ gửi cho chính bạn.'}</small></p></div>`;dlg.showModal();
+  // Đang mở hộp: báo khi máy kia đã vào, hết hạn thì tự đổi mã mới
+  if(ma){const hop=$('#tq'),xem=async()=>{if(!hop.isConnected||!dlg.open)return;let con=true;if(!document.hidden)try{con=(await net('tk_con',{m:ma.m})).con}catch{}if(!hop.isConnected||!dlg.open)return;if(Date.now()>ma.het-5e3)return X.tk();if(!con){dlg.close();return toast('Máy kia đã đăng nhập tài khoản của bạn.')}setTimeout(xem,3e3)};setTimeout(xem,3e3)}
   const L=QRCode.CorrectLevel;try{if(link.length>2300)throw 0;new QRCode($('#tq'),{text:link,width:900,height:900,correctLevel:ngan?L.M:L.L})}catch{$('#tq').outerHTML='<p>Dữ liệu dài hơn sức chứa của mã QR. Hãy dùng link.</p>';$('#ta').hidden=true}
   const ten='qr-dang-nhap-'+code(e.id)+'.png',xong=(b,t)=>{if(b?.isConnected)b.textContent=t},chep=()=>navigator.clipboard.writeText(link).then(()=>xong($('#tc'),'Đã sao chép link'),()=>xong($('#tc'),'Không sao chép được'));
   // Vẽ sẵn ảnh để bấm là lưu, chia sẻ được ngay (iPhone chỉ cho chia sẻ ngay sau khi chạm)
-  let anh=null,tep=null;if(!$('#ta').hidden)veMa(link,ngan,e).then(c=>{anh=c;c.toBlob(b=>{if(b)tep=new File([b],ten,{type:'image/png'})},'image/png')}).catch(()=>{});
-  $('#tc').onclick=chep;$('#ta').onclick=async()=>{const k=await taiAnh(anh||await veMa(link,ngan,e),ten);xong($('#ta'),k==='xong'?'Đã lưu ảnh':k==='loi'?'Không lưu được':'Lưu ảnh QR')};
+  let anh=null,tep=null;if(!$('#ta').hidden)veMa(link,ngan,e,ma).then(c=>{anh=c;c.toBlob(b=>{if(b)tep=new File([b],ten,{type:'image/png'})},'image/png')}).catch(()=>{});
+  $('#tc').onclick=chep;$('#ta').onclick=async()=>{const k=await taiAnh(anh||await veMa(link,ngan,e,ma),ten);xong($('#ta'),k==='xong'?'Đã lưu ảnh':k==='loi'?'Không lưu được':'Lưu ảnh QR')};
   $('#ts').onclick=async()=>{try{if(tep&&navigator.canShare?.({files:[tep]}))return await navigator.share({files:[tep],title:'QR đăng nhập Quản lý nhân sự'});if(navigator.share)return await navigator.share({title:'Quản lý nhân sự',url:link})}catch(x){if(x?.name==='AbortError')return}await chep()}}
-async function veMa(link,ngan,e){await document.fonts?.ready;const W=1080,H=1400,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),f=(z,w=700)=>`${w} ${z}px "Saira Semi Condensed","Be Vietnam Pro",sans-serif`,k=document.createElement('div');
+async function veMa(link,ngan,e,ma){await document.fonts?.ready;const W=1080,H=1400,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),f=(z,w=700)=>`${w} ${z}px "Saira Semi Condensed","Be Vietnam Pro",sans-serif`,k=document.createElement('div');
   g.fillStyle='#0d4540';g.fillRect(0,0,W,H);g.fillStyle='#e0a84a';g.fillRect(0,0,W,14);g.textAlign='center';g.fillStyle='#fff3d6';g.font=f(64);g.fillText('QR đăng nhập',W/2,112);let z=46;g.font=f(z,600);while(g.measureText(e.n).width>940&&z>20)g.font=f(--z,600);g.fillStyle='#f0bd5c';g.fillText(e.n+', '+code(e.id),W/2,178,960);
   g.fillStyle='#fff';g.fillRect(90,222,900,900);new QRCode(k,{text:link,width:780,height:780,correctLevel:ngan?QRCode.CorrectLevel.M:QRCode.CorrectLevel.L});g.imageSmoothingEnabled=false;g.drawImage(k.querySelector('canvas'),150,282,780,780);g.imageSmoothingEnabled=true;
-  g.fillStyle='#fff3d6';g.font='600 36px "Be Vietnam Pro",sans-serif';g.fillText('Mở app, bấm Quét QR để đăng nhập,',W/2,1200);g.fillText('đưa mã vào khung hoặc chọn ảnh này.',W/2,1250);g.fillStyle='#cfe0db';g.font='500 30px "Be Vietnam Pro",sans-serif';g.fillText('Vẫn cần mật khẩu. Quản lý nhân sự, bản mẫu',W/2,1330);return c}
+  g.fillStyle='#fff3d6';g.font='600 36px "Be Vietnam Pro",sans-serif';g.fillText('Mở app, bấm Quét QR để đăng nhập,',W/2,1200);g.fillText('đưa mã vào khung hoặc chọn ảnh này.',W/2,1250);g.fillStyle='#cfe0db';g.font='500 30px "Be Vietnam Pro",sans-serif';g.fillText(ma?'Vào thẳng một lần, trong 10 phút. Sau đó cần mật khẩu.':'Vẫn cần mật khẩu. Quản lý nhân sự, bản mẫu',W/2,1330);return c}
 // ---- Quét QR đăng nhập bằng camera ----
 let camS=null;const camOff=()=>{camS?.getTracks().forEach(t=>t.stop());camS=null};
 // Trả về true khi đã xử lý xong mã; false thì camera quét tiếp
-function gotQR(x){const i=x.indexOf('#'),h=i<0?'':x.slice(i),dn=readDn(h);if(dn){navigator.vibrate?.(60);U.dn=dn;U.tk=null;U.reg='';dlg.close();render();$('#lp')?.focus();toast('Đã nhận mã của '+dn+'. Nhập mật khẩu để đăng nhập.');return true}
+function gotQR(x){const i=x.indexOf('#'),h=i<0?'':x.slice(i),dn=readDn(h);if(dn){navigator.vibrate?.(60);if($('#qs'))$('#qs').textContent='Đã nhận mã, đang đăng nhập…';nhanMa(dn).then(()=>{if(dlg.open&&$('#qk'))dlg.close();if(!acc())$('#lp')?.focus()});return true}
   const er=m=>{if($('#qerr'))$('#qerr').textContent=m},k=readTk(h);
   if(k){navigator.vibrate?.(60);U.tk=k;U.reg='';dlg.close();render();$('#lp')?.focus();return true}
   const o=readKb(h),a=o&&S.acc.find(y=>y.e===o.id);if(a){dlg.close();$('#lu').value=a.u;$('#lp').value='';$('#lp').focus();toast('Nhập mật khẩu của '+a.u+' để đăng nhập.');return true}
@@ -1024,7 +1041,7 @@ document.addEventListener('submit',v=>{v.preventDefault();
 for(const x of['dragover','drop'])document.addEventListener(x,e=>{if(!e.target.closest?.('#galdrop'))return;e.preventDefault();if(x==='drop'&&!dlg.open)takeImage(e.dataTransfer.files[0])});
 for(const x of['dragover','drop'])document.addEventListener(x,e=>{const z=e.target.closest?.('#drop');if(!z)return;e.preventDefault();if(x==='drop')setLogo(e.dataTransfer.files[0])});
 document.addEventListener('paste',e=>{const f=[...e.clipboardData?.files||[]].find(x=>x.type.startsWith('image/'));if($('#galdrop')&&!dlg.open&&!e.target.closest?.('input')){e.preventDefault();takeImage(f)}});
-const takeKb=()=>{const dn=readDn(location.hash);if(dn){history.replaceState(null,'',location.pathname+location.search);if(acc()?.u===dn)toast('Bạn đang đăng nhập tài khoản này rồi.');else{if(acc()){setSes();U.role='';U.me=0}U.dn=dn;U.tk=null;U.reg='';setTimeout(()=>{$('#lp')?.focus();toast('Nhập mật khẩu của '+dn+' để đăng nhập.')},50)}return null}const k=readTk(location.hash);if(location.hash.startsWith('#tk-')){history.replaceState(null,'',location.pathname+location.search);if(k){if(acc()){setSes();U.role='';U.me=0}U.tk=k;U.reg=''}else setTimeout(()=>toast('Link chuyển tài khoản bị thiếu. Hãy sao chép lại đầy đủ.'))}const o=readKb(location.hash);if(location.hash.startsWith('#kb-'))history.replaceState(null,'',location.pathname+location.search);if(o)U.kb=o;return o};
+const takeKb=()=>{const dn=readDn(location.hash);if(dn){history.replaceState(null,'',location.pathname+location.search);const a=acc();if(a?.u===dn.u)toast('Bạn đang đăng nhập tài khoản này rồi.');else if(a)setTimeout(()=>{dlg.innerHTML=`<h2>Chuyển tài khoản?</h2><p style="margin-block:14px 20px">Bạn đang dùng <b>${esc(a.u)}</b>. Chuyển sang <b>${esc(dn.u)}</b>?</p><div class="row"><button class="btn go" id="cdn">Chuyển</button><button class="btn" data-close>Ở lại</button></div>`;dlg.showModal();$('#cdn').onclick=()=>{dlg.close();nhanMa(dn)}},60);else{U.dn=dn.u;U.tk=null;U.reg='';setTimeout(()=>nhanMa(dn),60)}return null}const k=readTk(location.hash);if(location.hash.startsWith('#tk-')){history.replaceState(null,'',location.pathname+location.search);if(k){if(acc()){setSes();U.role='';U.me=0}U.tk=k;U.reg=''}else setTimeout(()=>toast('Link chuyển tài khoản bị thiếu. Hãy sao chép lại đầy đủ.'))}const o=readKb(location.hash);if(location.hash.startsWith('#kb-'))history.replaceState(null,'',location.pathname+location.search);if(o)U.kb=o;return o};
 dlg.addEventListener('close',()=>setTimeout(openKb));
 addEventListener('hashchange',()=>{const tk0=U.tk,dn0=U.dn,ld=location.hash.startsWith('#dn-');if(takeKb()||U.tk!==tk0||ld){render();return openKb()}U.imp=null;U.q='';render();scrollTo(0,0)});
 setInterval(tick,1000);
@@ -1037,7 +1054,7 @@ const hot=window.claude?.hot,start=d=>{Object.assign(U,d?.U||{});takeKb();U.res=
 // iPhone: chặn tự phóng to khi chạm vào ô nhập (hộp bị tràn hai mép). Người dùng vẫn chụm tay phóng to được
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){const m=document.querySelector('meta[name=viewport]');if(m&&!/maximum-scale/.test(m.content))m.content+=',maximum-scale=1'}
 // ---- Tự cập nhật: so mã bản đang chạy với phien-ban.json trên mạng, khác thì tải lại. Đang nhập dở thì hỏi trước
-const VER='1.7',BAN='f35df5a7f4';$('#pban').textContent='Phiên bản '+VER+'.';
+const VER='1.8',BAN='e45fe02ce0';$('#pban').textContent='Phiên bản '+VER+'.';
 {const NB='qlns-ban',co=!BAN.startsWith('@')&&/^http/.test(location.protocol);let dang=0,cho=null;
 const ban=()=>dlg.open||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)||[...document.querySelectorAll('#app input:not([type=hidden]):not([type=checkbox]),#app textarea')].some(i=>i.value!==i.defaultValue);
 const nap=async o=>{try{sessionStorage.setItem(NB,o.b+'|'+Date.now())}catch{}try{const g=await navigator.serviceWorker?.getRegistration();if(g)await Promise.race([g.update(),new Promise(y=>setTimeout(y,3000))])}catch{}location.reload()};
