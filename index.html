@@ -660,6 +660,34 @@
             flex: 1 1 280px
         }
 
+        .proj.insta {
+            background: linear-gradient(135deg, #FFE3C2, #FFD0E1 55%, #E3D3FF)
+        }
+
+        .reels {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 20px;
+            padding: 0
+        }
+
+        .reels a {
+            display: block;
+            background: #fff;
+            color: #1F2A44;
+            padding: 10px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: .95rem;
+            transition: transform .15s
+        }
+
+        .reels a:hover {
+            transform: translateY(-2px)
+        }
+
         .proj.tuvi {
             background: linear-gradient(135deg, #0E1B2E, #1C2E4A);
             color: #E8EEF8
@@ -1499,6 +1527,13 @@
                 <path fill="#1877F2"
                     d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.88v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z" />
             </symbol>
+            <symbol id="i-ig" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="2" y="2" width="20" height="20" rx="6" />
+                    <circle cx="12" cy="12" r="4.7" />
+                </g>
+                <circle cx="17.6" cy="6.4" r="1.4" fill="currentColor" />
+            </symbol>
             <symbol id="i-zalo" viewBox="0 0 24 24">
                 <rect width="24" height="24" rx="6" fill="#0068FF" /><text x="12" y="17.5" text-anchor="middle"
                     font-size="15" font-weight="800" font-family="Arial,sans-serif" fill="#fff">Z</text>
@@ -1838,6 +1873,25 @@
                             <a class="btn-tt" href="https://nguyenduythanh668866-tech.github.io/banhangxygathanhhoa/cua-hang.html" target="_blank" rel="noopener">Xem cửa hàng</a>
                         </div>
                     </article>
+                    <article class="proj wide app insta">
+                        <img src="data:image/jpeg;base64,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" alt="Ảnh đại diện kênh Instagram Mỗi ngày một điều hay" width="112" height="112">
+                        <div>
+                            <h3>Kênh Instagram: Mỗi ngày một điều hay</h3>
+                            <p>Kênh mới <b>@congnghe5357263</b> là nơi mình đăng video ngắn về công nghệ, dễ hiểu cho cả
+                                nhà: cảnh giác lừa đảo qua mạng, bảo mật tài khoản và mẹo dùng điện thoại đúng cách.</p>
+                            <ul class="reels" aria-label="Một số video trên Instagram">
+                                <li><a href="https://www.instagram.com/reel/DhcFiPaS0pk/" target="_blank" rel="noopener">🎭 Nhận ra cuộc gọi deepfake</a></li>
+                                <li><a href="https://www.instagram.com/reel/Dhcj3AIqQIT/" target="_blank" rel="noopener">🏦 Cuộc gọi xin mã OTP</a></li>
+                                <li><a href="https://www.instagram.com/reel/Dhc8Z2wJWbP/" target="_blank" rel="noopener">🔐 Đặt mật khẩu mạnh, dễ nhớ</a></li>
+                                <li><a href="https://www.instagram.com/reel/DhcFiQLzXDd/" target="_blank" rel="noopener">📶 Khóa wifi an toàn hơn</a></li>
+                                <li><a href="https://www.instagram.com/reel/DhcaqrnNkgC/" target="_blank" rel="noopener">💧 Cứu điện thoại rơi nước</a></li>
+                                <li><a href="https://www.instagram.com/reel/DhcB2-PSxdV/" target="_blank" rel="noopener">🔋 Sạc pin qua đêm</a></li>
+                            </ul>
+                            <a class="btn-tt" href="https://www.instagram.com/congnghe5357263/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true">
+                                    <use href="#i-ig" />
+                                </svg>Theo dõi trên Instagram</a>
+                        </div>
+                    </article>
                     <article class="proj wide c-sky">
                         <span class="ico">📱</span>
                         <h3>Kênh TikTok: Thành Công Nghệ Thông Tin 536</h3>
@@ -1937,7 +1991,7 @@
                         </div>
                     </div>
                     <ul class="stack">
-                        <li><span class="tile"><i class="emo">🎬</i></span><span><b>Sáng tạo nội dung TikTok</b><small>Review công nghệ</small></span></li>
+                        <li><span class="tile"><i class="emo">🎬</i></span><span><b>Sáng tạo nội dung TikTok, Instagram</b><small>Review và mẹo công nghệ</small></span></li>
                         <li><span class="tile"><i class="emo">🤝</i></span><span><b>Làm việc nhóm</b></span></li>
                         <li><span class="tile"><i class="emo">📚</i></span><span><b>Tự học</b></span></li>
                     </ul>
@@ -1974,7 +2028,7 @@
                     </li>
                     <li class="card"><time>Hiện tại</time>
                         <h3>Sáng tạo nội dung công nghệ</h3>
-                        <p>Làm nội dung về công nghệ trên TikTok.</p>
+                        <p>Làm video ngắn về công nghệ, bảo mật và mẹo sử dụng thiết bị trên TikTok và Instagram.</p>
                     </li>
                     <li class="card"><time>Sắp tới</time>
                         <h3>Tìm cơ hội thực tập CNTT</h3>
@@ -1985,7 +2039,7 @@
                     <h3>💌 Mình rất mong được mọi người hỗ trợ</h3>
                     <p>Mình mới chỉ có thời gian trên giảng đường nên kinh nghiệm còn ít. Nếu bạn có cơ hội thực tập
                         CNTT, công
-                        việc bán thời gian, lời khuyên, hoặc đơn giản là ủng hộ kênh TikTok của mình, mình xin chân
+                        việc bán thời gian, lời khuyên, hoặc đơn giản là ủng hộ kênh TikTok, Instagram của mình, mình xin chân
                         thành cảm ơn rất
                         nhiều.</p>
                     <a class="btn primary" href="#lien-he">Liên hệ với mình</a>
@@ -2055,6 +2109,12 @@
                                     <use href="#i-tt" width="24" height="24" x="-1" y="-1" style="color:#25F4EE" />
                                     <use href="#i-tt" width="24" height="24" style="color:#fff" />
                                 </svg></span><span><b>TikTok sức khỏe</b><small>@manhsuckhoemoingay2236</small></span></a>
+                        <a class="soc" href="https://www.instagram.com/congnghe5357263/" target="_blank"
+                            rel="noopener"><span class="tile"
+                                style="background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);color:#fff"><svg width="30" height="30"
+                                    aria-hidden="true">
+                                    <use href="#i-ig" />
+                                </svg></span><span><b>Instagram</b><small>@congnghe5357263</small></span></a>
                         <a class="soc" href="https://www.facebook.com/share/1E2M1zZBDt/?mibextid=wwXIfr" target="_blank"
                             rel="noopener"><span class="tile" style="background:#fff"><svg width="42" height="42"
                                     aria-hidden="true">
