@@ -1276,6 +1276,11 @@
         .sk b { display: block; font-size: 1.05rem }
         .sk small { font-size: .88rem; color: #4A5875 }
         .sk-net li { flex-direction: column; text-align: center; padding: 0 12px 16px }
+        .gu { --e: #D98BA6; background: #FFD0DE; color: #5A1230 }
+        .gu h2 { display: block; margin: 0; color: #B3174B; font-size: 1.9rem; line-height: 1.2 }
+        .gu ul { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-top: 22px }
+        .gu li { flex-direction: column; text-align: center; padding: 0 12px 16px; background: #FFF5F8; box-shadow: 0 6px 0 rgba(150, 40, 85, .28) }
+        .gu li img { width: 108px; height: 108px; margin: -26px 0 -8px }
         .sk-net li img { width: 108px; height: 108px; margin: -26px 0 -8px }
         .two { gap: 64px 22px; padding-top: 44px }
         .two .card { padding-top: 0 }
@@ -1285,12 +1290,16 @@
             .sk small { color: #C2CEEA }
             .sk-more { background: #C97C99; --e: #7E4058 }
             .sk-more .sk-head { color: #141C30 }
+            .gu { background: #6E2442; --e: #40101F; color: #FFE3EC }
+            .gu h2 { color: #FFC2D5 }
+            .gu li { background: #4A1630 }
+            .gu small { color: #F3C6D5 }
             .sk-code { background: #2450B8; --e: #12296B }
             .sk-net { background: #0C6C5D; --e: #063F36 }
         }
         @media (max-width:820px) {
             .skills { grid-template-columns: minmax(0, 1fr) }
-            .sk-net ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 14px }
+            .sk-net ul, .gu ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 14px }
         }
         @media (max-width:640px) {
             .sec-ico { width: 58px; height: 58px; border-radius: 16px }
@@ -1305,7 +1314,8 @@
             .sk-code li img { width: 78px; height: 78px; margin: -22px 0 -4px }
             .sk-code b { font-size: .9rem }
             .sk-code small { display: none }
-            .sk-net li { padding: 0 8px 14px }
+            .sk-net li, .gu li { padding: 0 8px 14px }
+            .gu h2 { font-size: 1.5rem }
             .sk-net li img { width: 96px; height: 96px }
             .sk-sec li img, .sk-more li img { width: 76px; height: 76px }
         }
@@ -1726,6 +1736,13 @@
                         <h3>Chơi game</h3>
                         <p>Mình chơi Liên Quân Mobile để giải trí, hay chọn Toro, Natalya, Evita và Florentino.</p>
                     </div>
+                </div>
+            </section>
+
+            <section id="gu-ban-gai">
+                <div class="sk gu">
+                    <div class="sk-head"><div><h2>Gu bạn gái</h2><p>Những nét mình quý nhất ở một người con gái.</p></div><img src="icons/3d/gu-tim.webp" alt="" width="200" height="200" loading="lazy"></div>
+                    <ul><li><img src="icons/3d/gu-sen.webp" alt="" width="108" height="108" loading="lazy"><div><b>Ngoan hiền</b><small>Hiền lành, lễ phép, nhiều phước báu</small></div></li><li><img src="icons/3d/gu-no.webp" alt="" width="108" height="108" loading="lazy"><div><b>Xinh xắn</b><small>Nhẹ nhàng, điệu đà</small></div></li><li><img src="icons/3d/gu-nha.webp" alt="" width="108" height="108" loading="lazy"><div><b>Chăm ngoan</b><small>Chịu khó, siêng năng</small></div></li><li><img src="icons/3d/st-cay.webp" alt="" width="108" height="108" loading="lazy"><div><b>Biết yêu thương</b><small>Biết chăm sóc và lắng nghe</small></div></li></ul>
                 </div>
             </section>
 
