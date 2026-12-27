@@ -1,0 +1,18 @@
+[package]
+name = "duy-thanh"
+version = "1.0.0"
+description = "Trang cá nhân của Nguyễn Duy Thanh"
+authors = ["Nguyễn Duy Thanh"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+open = "5"
+
+[profile.release]
+strip = true
+lto = "thin"
+opt-level = "s"

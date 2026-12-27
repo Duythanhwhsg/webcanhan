@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Duy Thanh",
+  "version": "1.0.0",
+  "identifier": "io.github.duythanhwhsg.canhan",
+  "build": { "frontendDist": "../web" },
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "publisher": "Nguyễn Duy Thanh",
+    "category": "Utility",
+    "homepage": "https://duythanhwhsg.github.io/webcanhan/",
+    "shortDescription": "Trang cá nhân của Nguyễn Duy Thanh",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico", "icons/icon.png"],
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["Vietnamese"], "installerIcon": "icons/icon.ico" } },
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "10.15" }
+  }
+}

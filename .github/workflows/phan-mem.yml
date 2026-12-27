@@ -1,0 +1,62 @@
+name: Đóng gói phần mềm
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['phan-mem/src-tauri/**', '.github/workflows/phan-mem.yml']
+permissions:
+  contents: write
+concurrency: phan-mem
+jobs:
+  dong-goi:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { may: windows-latest, goi: nsis, them: '' }
+          - { may: macos-latest, goi: dmg, them: '--target universal-apple-darwin' }
+          - { may: ubuntu-22.04, goi: 'deb,appimage', them: '' }
+    runs-on: ${{ matrix.may }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf libfuse2
+      - if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - shell: bash
+        run: sh phan-mem/gom-web.sh
+      - shell: bash
+        working-directory: phan-mem/src-tauri
+        run: cargo test --release
+      - shell: bash
+        working-directory: phan-mem
+        run: npx --yes @tauri-apps/cli@2 build --bundles ${{ matrix.goi }} ${{ matrix.them }}
+      - shell: bash
+        run: |
+          mkdir -p ra
+          find phan-mem/src-tauri/target -path '*bundle*' -type f \( -name '*-setup.exe' -o -name '*.dmg' -o -name '*.deb' -o -name '*.AppImage' \) | while read -r f; do
+            case "$f" in
+              *.exe) cp "$f" ra/DuyThanh-Windows.exe;;
+              *.dmg) cp "$f" ra/DuyThanh-macOS.dmg;;
+              *.deb) cp "$f" ra/DuyThanh-Linux.deb;;
+              *.AppImage) cp "$f" ra/DuyThanh-Linux.AppImage;;
+            esac
+          done
+          ls -la ra; test -n "$(ls ra)"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'ra-${{ runner.os }}', path: ra }
+  phat-hanh:
+    needs: dong-goi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: ra, merge-multiple: true }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(jq -r .version phan-mem/src-tauri/tauri.conf.json)
+          (cd ra && sha256sum * > SHA256.txt && cat SHA256.txt)
+          gh release view "phan-mem-$V" >/dev/null 2>&1 || gh release create "phan-mem-$V" --title "Phần mềm Duy Thanh $V" --notes "Bản cài cho Windows, macOS và Linux. Hướng dẫn: https://duythanhwhsg.github.io/webcanhan/tai-app/"
+          gh release upload "phan-mem-$V" ra/* --clobber
