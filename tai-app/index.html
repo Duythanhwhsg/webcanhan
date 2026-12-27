@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cài app Duy Thanh</title>
+<meta name="description" content="Cài app Duy Thanh trên Android, iPhone, Windows, macOS và Linux.">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:title" content="Cài app Duy Thanh">
+<meta property="og:description" content="Một nút bấm, dùng được trên điện thoại và máy tính.">
+<meta property="og:image" content="https://duythanhwhsg.github.io/webcanhan/icons/app/app-512.png">
+<link rel="icon" href="../icons/app/app-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F4F8FF; --card: #E8F1FF; --ink: #1F2A44; --mute: #52617D; --pri: #1E3A8A; --edge: #A9C6F5 }
+@media (prefers-color-scheme:dark) { :root { --bg: #111827; --card: #1B2540; --ink: #EEF3FF; --mute: #B4C0DB; --pri: #BFD2FF; --edge: #0A1122 } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 "Be Vietnam Pro", system-ui, sans-serif }
+.w { max-width: 860px; margin: auto; padding: 20px max(18px, env(safe-area-inset-left)) 48px }
+a { color: var(--pri) }
+.ve { display: inline-flex; min-height: 44px; align-items: center; font-weight: 500 }
+.dau { background: #2563EB; color: #fff; border-radius: 34px; padding: 32px; margin: 8px 0 60px; box-shadow: 0 14px 0 #163FA6, 0 40px 46px -16px rgba(16, 40, 110, .5); display: grid; grid-template-columns: auto 1fr; gap: 4px 30px; align-items: center }
+.dau img { width: 190px; height: 190px; filter: drop-shadow(0 18px 14px rgba(8, 18, 60, .4)) }
+h1 { margin: 0; font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.12; font-weight: 800; text-wrap: balance }
+#goi { margin: 10px 0 20px; max-width: 32em; min-height: 1.6em }
+.nut { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; min-width: 210px; padding: 0 34px; border: 0; border-radius: 999px; background: #F5C451; color: #1F2A44; font: 800 1.3rem "Be Vietnam Pro", system-ui, sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 8px 0 #B98718; transition: transform .1s, box-shadow .1s }
+.nut:active { transform: translateY(6px); box-shadow: 0 2px 0 #B98718 }
+.nut:disabled { opacity: .75; cursor: default }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #F5C451; outline-offset: 4px }
+.may { display: flex; gap: 22px; background: var(--card); border-radius: 28px; padding: 22px 26px; margin-bottom: 34px; box-shadow: 0 9px 0 var(--edge) }
+.may > img { flex: none; margin: -34px 0 0 -8px; filter: drop-shadow(0 12px 9px rgba(20, 40, 110, .32)) }
+.may > div { min-width: 0 }
+h2 { margin: 0 0 6px; color: var(--pri); font-size: 1.4rem }
+ol { margin: 0; padding-left: 1.3em } li { margin: 5px 0 }
+.i { width: 1.5em; height: 1.5em; vertical-align: -.4em; fill: none; stroke: #2F7BFF; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.file { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 6px }
+.phu { display: inline-flex; min-height: 46px; align-items: center; padding: 0 20px; border-radius: 999px; background: var(--bg); box-shadow: inset 0 0 0 2px var(--pri), 0 4px 0 var(--pri); font-weight: 700; text-decoration: none }
+.nho { margin: 10px 0 0; color: var(--mute); font-size: .93rem; line-height: 1.5 }
+.khac > summary { min-height: 48px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 700; color: var(--pri); font-size: 1.1rem; margin-bottom: 40px }
+.khac > summary::before { content: "+"; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--card); font-size: 1.4rem; line-height: 1 }
+.khac[open] > summary::before { content: "\2212" }
+.qr { display: flex; align-items: center; gap: 24px }
+.qr svg { width: 150px; height: 150px; flex: none; border-radius: 16px }
+.qr p { margin: 0; max-width: 24em }
+@media (max-width:620px) {
+  .dau { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 24px 18px 30px; margin-bottom: 56px }
+  .dau img { width: 150px; height: 150px }
+  #goi { margin: 8px auto 18px }
+  .nut { width: 100% }
+  .may { flex-direction: column; gap: 4px; padding: 20px 18px }
+  .may > img { margin: -44px 0 0 -6px }
+  .qr { display: none }
+}
+</style>
+</head>
+<body>
+<div class="w">
+<a class="ve" href="../">Về trang chính</a>
+<header class="dau">
+  <img src="../icons/app/app-bo-goc.webp" alt="" width="190" height="190">
+  <div><h1>Cài app Duy Thanh</h1>
+  <p id="goi" role="status">Dùng được trên điện thoại và máy tính, mở được cả khi mất mạng.</p>
+  <button class="nut" id="nut" type="button">Cài app</button></div>
+</header>
+<main>
+<div id="cuaban"></div>
+<details class="khac" id="khac"><summary>Cài trên máy khác</summary>
+<section class="may" id="and">
+  <img src="../icons/3d/kn-android.webp" alt="" width="112" height="112">
+  <div><h2>Android</h2><ol><li>Bấm <b>Cài app</b>, rồi bấm <b>Cài đặt</b> trong hộp thoại hiện ra.</li><li>Mở app <b>Duy Thanh</b> ở màn hình chính.</li></ol><p class="file"><a class="phu" href="DuyThanh.apk" download>Tải file APK</a></p><p class="nho">Dùng file APK thì máy sẽ hỏi quyền cài từ trình duyệt. Cần Android 7 trở lên.</p></div>
+</section>
+<section class="may" id="ios">
+  <img src="../icons/3d/../app/may-ios.webp" alt="" width="112" height="112">
+  <div><h2>iPhone, iPad</h2><ol><li>Mở trang này bằng <b>Safari</b>, bấm nút <b>Chia sẻ</b> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b> <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8m-4-4h8"/></svg></li><li>Bấm <b>Thêm</b>. App hiện ở màn hình chính.</li></ol><p class="nho">Apple không cho web tự cài, nên cần làm 3 bước này một lần.</p></div>
+</section>
+<section class="may" id="win">
+  <img src="../icons/3d/../app/may-win.webp" alt="" width="112" height="112">
+  <div><h2>Windows</h2><ol><li>Bấm <b>Cài app</b> trong Chrome hoặc Edge, rồi bấm <b>Cài đặt</b>.</li><li>Mở <b>Duy Thanh</b> từ menu Start.</li></ol><p class="file"><a class="phu" href="https://github.com/Duythanhwhsg/webcanhan/releases/download/phan-mem-1.0.0/DuyThanh-Windows.exe">Tải file cài .exe</a></p><p class="nho">File .exe chưa có chứng thư số nên Windows có thể cảnh báo. Khi đó bấm “Thông tin thêm” rồi “Vẫn chạy”.</p></div>
+</section>
+<section class="may" id="mac">
+  <img src="../icons/3d/nhom-code.webp" alt="" width="112" height="112">
+  <div><h2>macOS</h2><ol><li>Bấm <b>Cài app</b> trong Chrome hoặc Edge, rồi bấm <b>Cài đặt</b>.</li><li>Dùng Safari thì chọn menu <b>Tệp</b>, <b>Thêm vào Dock</b>.</li></ol><p class="file"><a class="phu" href="https://github.com/Duythanhwhsg/webcanhan/releases/download/phan-mem-1.0.0/DuyThanh-macOS.dmg">Tải file .dmg</a></p><p class="nho">Nếu macOS chặn file .dmg, vào Cài đặt hệ thống, Quyền riêng tư và bảo mật, bấm “Vẫn mở”.</p></div>
+</section>
+<section class="may" id="lin">
+  <img src="../icons/3d/kn-linux.webp" alt="" width="112" height="112">
+  <div><h2>Linux</h2><ol><li>Bấm <b>Cài app</b> trong Chrome hoặc Edge, rồi bấm <b>Cài đặt</b>.</li></ol><p class="file"><a class="phu" href="https://github.com/Duythanhwhsg/webcanhan/releases/download/phan-mem-1.0.0/DuyThanh-Linux.deb">Tải file .deb</a><a class="phu" href="https://github.com/Duythanhwhsg/webcanhan/releases/download/phan-mem-1.0.0/DuyThanh-Linux.AppImage">Tải AppImage</a></p><p class="nho">File .deb dùng cho Ubuntu 22.04 trở lên, Debian 12 trở lên.</p></div>
+</section>
+</details>
+<div class="qr"><svg role="img" aria-label="Mã QR mở trang cài app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#1e3a8a" d="M2 2.5h7m1 0h6m2 0h5m2 0h1m2 0h7m-33 1h1m5 0h1m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m5 0h2m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h4m1 0h1m2 0h4m1 0h1m1 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m2 0h2m4 0h2m1 0h1m1 0h2m-24 1h1m1 0h2m1 0h3m2 0h3m3 0h4m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m-33 1h1m1 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m-33 1h1m1 0h2m1 0h2m1 0h1m5 0h1m2 0h1m5 0h1m2 0h4m1 0h2m-30 1h2m2 0h1m1 0h1m1 0h5m2 0h1m1 0h1m3 0h1m2 0h1m1 0h1m-30 1h2m4 0h1m3 0h3m5 0h1m3 0h1m1 0h2m1 0h3m1 0h1m-32 1h1m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h1m-32 1h1m3 0h1m1 0h1m1 0h1m3 0h2m1 0h2m4 0h1m2 0h1m1 0h1m1 0h1m1 0h1m-31 1h1m3 0h2m1 0h5m4 0h1m2 0h3m2 0h7m-31 1h1m2 0h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h9m1 0h3m-31 1h4m1 0h1m3 0h4m1 0h5m1 0h1m1 0h5m1 0h2m1 0h2m-31 1h1m3 0h1m6 0h1m1 0h1m1 0h1m2 0h2m3 0h4m1 0h2m-32 1h2m1 0h1m1 0h1m1 0h5m2 0h2m3 0h2m2 0h1m4 0h1m2 0h1m-32 1h2m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m3 0h2m-31 1h2m1 0h1m1 0h1m1 0h1m4 0h2m1 0h1m2 0h1m3 0h2m2 0h1m3 0h1m1 0h1m-31 1h1m3 0h2m1 0h2m1 0h1m3 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m-32 1h3m3 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m-30 1h1m1 0h1m3 0h2m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h5m-21 1h1m1 0h4m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m1 0h1m-32 1h7m1 0h1m2 0h1m2 0h1m4 0h1m2 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h4m4 0h1m1 0h2m3 0h5m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m3 0h1m1 0h3m1 0h6m1 0h2m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h3m2 0h2m3 0h1m4 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h6m1 0h2m-31 1h1m5 0h1m3 0h3m2 0h3m1 0h1m2 0h1m1 0h2m1 0h2m3 0h1m-33 1h7m1 0h3m3 0h2m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1"/></svg>
+<p>Muốn cài lên điện thoại? Mở camera và quét mã này.</p></div>
+</main>
+</div>
+<script>
+const $ = i => document.getElementById(i), u = navigator.userAgent, nut = $('nut'), goi = $('goi');
+const k = /iPhone|iPad|iPod/.test(u) || /Macintosh/.test(u) && navigator.maxTouchPoints > 1 ? 'ios' : /Android/.test(u) ? 'and' : /Windows/.test(u) ? 'win' : /Macintosh/.test(u) ? 'mac' : /Linux|CrOS/.test(u) ? 'lin' : '';
+const nhung = /Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|TikTok|musical_ly|BytedanceWebview|; wv\)/i.test(u);
+const o = k && $(k), noi = t => goi.textContent = t;
+if (o) $('cuaban').append(o); else $('khac').open = true;
+let e0 = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); e0 = e; });
+addEventListener('appinstalled', xong);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js').catch(() => { });
+function xong() { nut.disabled = true; nut.textContent = 'Đã cài'; noi(k === 'and' ? 'Xong rồi. Mở app Duy Thanh ở màn hình chính, có thể phải chờ một lát.' : 'Xong rồi. App Duy Thanh đã có trên máy.'); }
+if (k === 'ios') { nut.textContent = 'Xem 3 bước cài'; noi(nhung ? 'Bạn đang mở trong ứng dụng khác. Hãy mở link này bằng Safari để cài.' : 'Trên iPhone, iPad chỉ cần 3 bước.'); }
+else if (k === 'and' && nhung) { nut.textContent = 'Mở bằng Chrome để cài'; noi('Bạn đang mở trong ứng dụng khác. Cần mở bằng Chrome mới cài được.'); }
+nut.addEventListener('click', async () => {
+  if (k === 'ios' || !k) { (o || $('khac')).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  if (k === 'and' && nhung) { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end'; return; }
+  nut.disabled = true; nut.textContent = 'Đang chuẩn bị…';
+  for (let i = 0; i < 25 && !e0; i++) await new Promise(r => setTimeout(r, 100));
+  nut.disabled = false; nut.textContent = 'Cài app';
+  if (e0) {
+    const e = e0; e0 = null; await e.prompt();
+    if ((await e.userChoice).outcome === 'accepted') xong(); else noi('Bạn đã bấm Hủy. Muốn cài thì bấm lại nút bên dưới.');
+    return;
+  }
+  const f = o.querySelector('.phu');
+  noi(k === 'and' ? 'Đang tải file APK. Tải xong, mở file rồi bấm Cài đặt.' : k === 'mac' ? 'Đang tải file .dmg. Tải xong, mở file rồi kéo app vào Applications.' : 'Đang tải file cài. Tải xong, mở file để cài.');
+  f.click();
+});
+</script>
+</body>
+</html>
