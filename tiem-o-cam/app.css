@@ -98,3 +98,4 @@ article{position:relative}.the{color:inherit;text-decoration:none;display:block}
 @media(max-width:420px){.ng{grid-template-columns:repeat(3,1fr)}}
 
 .mua{flex-wrap:wrap}.mua .btn{flex:1 1 200px;min-height:52px;font-size:17px}.btn.spe{background:#fff;color:#c13515;border:2px solid #ee4d2d;font-weight:800}@media(max-width:480px){.mua .btn{flex:1 1 0;font-size:15px;padding:0 8px;text-align:center}}
+.cai{background:#ffd34d;color:#2b1a18;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 20px;font-weight:600}.cai p{margin:0}.cai button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#2b1a18;color:#fff;font-weight:700}

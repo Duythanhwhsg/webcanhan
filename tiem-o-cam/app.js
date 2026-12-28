@@ -35,7 +35,7 @@ function trang(data){return `<!DOCTYPE html>
 <meta name="description" content="Kiểm tra gian hàng trước khi mua phụ kiện công nghệ và mở đúng trang bán.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#d3202a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta property="og:title" content="Tiệm Ổ Cắm"><meta property="og:description" content="Phụ kiện công nghệ từ gian hàng TikTok Shop, mỗi ngày có món mới."><meta property="og:image" content="https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/chia-se.jpg"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="app.css"></head><body>
+<meta name="theme-color" content="#d3202a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta property="og:title" content="Tiệm Ổ Cắm"><meta property="og:description" content="Phụ kiện công nghệ từ gian hàng TikTok Shop, mỗi ngày có món mới."><meta property="og:image" content="https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/chia-se.jpg"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css"></head><body>
 <header class="b top"><a class="hieu" href="#san-pham"><img src="logo.svg" alt="" width="40" height="40"><b>Tiệm Ổ Cắm</b></a><nav id="tabs" aria-label="Mục chính"></nav><a class="tai" href="${TAI}">Tải app</a></header>
 <main id="app"></main>
 <footer class="b"><p class="hieu"><img src="logo.svg" alt="" width="44" height="44"><b>Tiệm Ổ Cắm</b></p><p><b>Trang này có tiếp thị liên kết.</b> Khi bạn mua qua nút trên trang, người giới thiệu có thể nhận hoa hồng từ sàn.</p><p>Đơn hàng, giao hàng và đổi trả do shop trên TikTok Shop xử lý. Kết quả kiểm tra là gợi ý, không phải xác nhận hàng thật hay giả.</p></footer>
@@ -135,6 +135,9 @@ let cu=location.hash,cuon=0;$('app').addEventListener('click',e=>{if(e.target.cl
 addEventListener('hashchange',()=>{const ve_=cu.startsWith('#sp-')&&muc()==='san-pham';cu=location.hash;ve();scrollTo(0,ve_?cuon:0)});
 ve();
 if(/TiemOCamApp/.test(navigator.userAgent)||matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('trongapp');
+// Vừa bấm tải ở trang tải app: vào tiệm luôn, nhắc bước mở file
+{const c=new URLSearchParams(location.search).get('cai'),L={and:'Đang tải. Xong thì kéo thông báo xuống, bấm TiemOCam.apk rồi Cài đặt.',win:'Đang tải. Xong thì mở TiemOCam-Windows.exe, cài xong app tự mở.',mac:'Đang tải. Xong thì mở TiemOCam-macOS.dmg, kéo app vào Applications.',lin:'Đang tải. Xong thì mở file vừa tải để cài.',ios:'Muốn có biểu tượng ở màn hình chính: bấm Chia sẻ, chọn Thêm vào MH chính.'}[c];
+if(L){const b=document.createElement('div'),x=document.createElement('button');b.className='cai';b.setAttribute('role','status');b.append(Object.assign(document.createElement('p'),{textContent:L}));x.type='button';x.textContent='Đã hiểu';x.onclick=()=>b.remove();b.append(x);$('app').before(b);history.replaceState(null,'',location.pathname+location.hash)}}
 if('serviceWorker'in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d&&d.cat){Object.assign(S,d);ve()}});
 (async()=>{try{const u=await window.claude?.use?.('user');if(await u?.isOwner()){chu=true;ve()}}catch{}})();
