@@ -2,6 +2,289 @@
  "ngay": "28/12/2026",
  "sp": [
   {
+   "ma": "sharp183",
+   "ten": "Nồi cơm điện tử Sharp KS-COM183MV 1,8 lít",
+   "loai": "Gia dụng",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "1.670.000đ",
+   "anh": "sharp183.jpg",
+   "y": [
+    "Nấu cho 4 đến 6 người",
+    "Công suất 835W, hẹn giờ 24 giờ",
+    "Bảng điều khiển tiếng Việt"
+   ],
+   "luu": "Hỏi shop về bảo hành chính hãng trước khi đặt.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1521611595/46908201653",
+   "noi": true,
+   "nguongia": "Điện Máy XANH",
+   "ban": 47500,
+   "nguonban": "Điện Máy XANH",
+   "kin": true
+  },
+  {
+   "ma": "hr2041",
+   "ten": "Máy xay sinh tố Philips HR2041/10",
+   "loai": "Gia dụng",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "749.000đ",
+   "anh": "hr2041.jpg",
+   "y": [
+    "Công suất 450W, 2 cối",
+    "Cối lớn dùng được 1 lít",
+    "Xay sinh tố, rau củ, đá nhỏ"
+   ],
+   "luu": "Bản HR2041/50 có 3 cối, giá khác.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/284593651/8996344283",
+   "noi": true,
+   "nguongia": "Điện Máy XANH",
+   "ban": 42200,
+   "nguonban": "Điện Máy XANH",
+   "kin": true
+  },
+  {
+   "ma": "dx700",
+   "ten": "Máy hút bụi cầm tay Deerma DX700",
+   "loai": "Gia dụng",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "829.000đ",
+   "anh": "dx700.jpg",
+   "y": [
+    "Lực hút 15.000Pa, công suất 600W",
+    "3 đầu hút, hộp bụi 0,8 lít",
+    "Dây điện dài 4,5m"
+   ],
+   "luu": "Máy có dây, không chạy pin.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1458681591/43072163365",
+   "noi": true,
+   "nguongia": "Điện Máy XANH",
+   "ban": 7400,
+   "nguonban": "Điện Máy XANH"
+  },
+  {
+   "ma": "na120",
+   "ten": "Nồi chiên không dầu Philips NA120/00 4,2 lít",
+   "loai": "Gia dụng",
+   "shop": "eGURU",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "1.190.000đ",
+   "anh": "na120.jpg",
+   "y": [
+    "Dung tích 4,2 lít, công suất 1.500W",
+    "Hẹn giờ tối đa 60 phút",
+    "Nút vặn, dễ dùng"
+   ],
+   "luu": "Hợp nhà ít người. Nhà đông nên xem bản 6,2 lít.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1372343011/24739398130",
+   "noi": true,
+   "nguongia": "CellphoneS"
+  },
+  {
+   "ma": "sth3020",
+   "ten": "Bàn ủi hơi nước cầm tay Philips STH3020/10",
+   "loai": "Gia dụng",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "1.190.000đ",
+   "anh": "sth3020.jpg",
+   "y": [
+    "Sẵn sàng ủi sau khoảng 30 giây",
+    "Công suất 1.000W, bình nước 120ml",
+    "Gập gọn, dây dài 2m"
+   ],
+   "luu": "Hợp ủi đồ treo, không thay hẳn bàn ủi khô.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/265766524/49650148082",
+   "noi": true,
+   "nguongia": "CellphoneS"
+  },
+  {
+   "ma": "loc4c",
+   "ten": "Máy lọc không khí Xiaomi 4 Compact",
+   "loai": "Gia dụng",
+   "shop": "Giga Digital Official",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "1.890.000đ",
+   "anh": "loc4c.jpg",
+   "y": [
+    "Cho phòng 16 đến 27m²",
+    "Lọc sạch 230m³ mỗi giờ",
+    "Điều khiển qua ứng dụng"
+   ],
+   "luu": "Bản quốc tế, chọn khu vực Việt Nam trong Mi Home. Cần thay lõi định kỳ.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/872178758/18652619562",
+   "noi": true,
+   "nguongia": "CellphoneS",
+   "kin": true
+  },
+  {
+   "ma": "s40",
+   "ten": "Robot hút bụi lau nhà Xiaomi S40",
+   "loai": "Gia dụng",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "4.990.000đ",
+   "anh": "s40.jpg",
+   "y": [
+    "Lực hút tối đa 10.000Pa",
+    "Pin 5.200mAh, chạy tối đa 180 phút",
+    "Vẽ bản đồ nhà bằng laser"
+   ],
+   "luu": "Khác với bản S40C, lực hút 5.000Pa.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1585264959/49506340367",
+   "noi": true,
+   "nguongia": "CellphoneS",
+   "kin": true
+  },
+  {
+   "ma": "tapoc200",
+   "ten": "Camera trong nhà TP-Link Tapo C200",
+   "loai": "Gia dụng",
+   "shop": "Gian hàng trên Shopee",
+   "mall": true,
+   "id": "",
+   "link": "",
+   "gia": "390.000đ",
+   "anh": "tapoc200.jpg",
+   "y": [
+    "Hình Full HD, xoay 360 độ",
+    "Đàm thoại 2 chiều, xem ban đêm",
+    "Báo khi có chuyển động"
+   ],
+   "luu": "Chưa kèm thẻ nhớ. Nên đổi mật khẩu mạnh.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/24625047/4944886560",
+   "noi": true,
+   "nguongia": "Phong Vũ"
+  },
+  {
+   "ma": "bp08",
+   "ten": "Sạc dự phòng Bonne BP08 10.000 / 20.000mAh",
+   "loai": "Sạc và pin",
+   "shop": "BONNE VN",
+   "mall": false,
+   "id": "1730500238888634635",
+   "link": "",
+   "gia": "709.000đ",
+   "anh": "bp08.jpg",
+   "y": [
+    "Có sạc không dây",
+    "Kiêm củ sạc, công suất 22,5W",
+    "Bảo hành 12 tháng"
+   ],
+   "luu": "Giá là phân loại thấp nhất, xem kỹ dung lượng khi chọn.",
+   "them": "2026-12-28",
+   "shopee": "",
+   "noi": true,
+   "kin": true
+  },
+  {
+   "ma": "g102",
+   "ten": "Chuột chơi game Logitech G102 Lightsync",
+   "loai": "Bàn phím và chuột",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "400.000đ",
+   "anh": "g102.jpg",
+   "y": [
+    "Độ nhạy 200 đến 8.000 DPI",
+    "6 nút lập trình, đèn RGB",
+    "Nặng 85g"
+   ],
+   "luu": "Chuột có dây.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/742802507/48505069425",
+   "noi": true,
+   "nguongia": "CellphoneS"
+  },
+  {
+   "ma": "m331",
+   "ten": "Chuột không dây Logitech M331 Silent",
+   "loai": "Bàn phím và chuột",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "340.000đ",
+   "anh": "m331.jpg",
+   "y": [
+    "Bấm rất êm",
+    "Đầu thu USB, xa tối đa 10m",
+    "Pin dùng khoảng 18 tháng"
+   ],
+   "luu": "Dáng cho người thuận tay phải.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/759734503/44184312677",
+   "noi": true,
+   "nguongia": "CellphoneS"
+  },
+  {
+   "ma": "aulaf75",
+   "ten": "Bàn phím cơ không dây AULA F75",
+   "loai": "Bàn phím và chuột",
+   "shop": "Gaming House",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "1.125.000đ",
+   "anh": "aulaf75.jpg",
+   "y": [
+    "Kết nối dây, 2.4GHz và Bluetooth",
+    "80 phím, có núm xoay",
+    "Pin 4.000mAh, thay được switch"
+   ],
+   "luu": "Đừng sạc bằng củ sạc nhanh, hãy cắm vào máy tính.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/131085332/26805162001",
+   "noi": true,
+   "nguongia": "CellphoneS"
+  },
+  {
+   "ma": "k380s",
+   "ten": "Bàn phím Bluetooth Logitech K380s",
+   "loai": "Bàn phím và chuột",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "730.000đ",
+   "anh": "k380s.jpg",
+   "y": [
+    "Kết nối 3 thiết bị",
+    "Gõ êm, nặng 415g",
+    "Pin dùng tới 36 tháng"
+   ],
+   "luu": "Không có đèn nền.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1256164758/24030435673",
+   "noi": true,
+   "nguongia": "CellphoneS"
+  },
+  {
    "ma": "select4go",
    "ten": "Loa Anker Soundcore Select 4 Go",
    "loai": "Âm thanh",
@@ -354,7 +637,7 @@
   {
    "ma": "goojodoq",
    "ten": "Bàn phím GOOJODOQ 3 chế độ kết nối",
-   "loai": "Góc làm việc",
+   "loai": "Bàn phím và chuột",
    "shop": "GOOJODOQ VN",
    "mall": false,
    "id": "1734472788205602425",
@@ -369,12 +652,13 @@
    ],
    "luu": "Shop không ghi đây là phím cơ.",
    "them": "2026-12-27",
-   "video": "v-goojodoq.mp4"
+   "video": "v-goojodoq.mp4",
+   "noi": true
   },
   {
    "ma": "m348",
    "ten": "Chuột không dây PKSMART M348",
-   "loai": "Góc làm việc",
+   "loai": "Bàn phím và chuột",
    "shop": "PKS-MART",
    "mall": false,
    "id": "1732647095974856629",
@@ -389,7 +673,8 @@
    "luu": "Xem kích thước có hợp tay không trước khi chọn.",
    "them": "2026-12-27",
    "video": "v-m348.mp4",
-   "shopee": "https://shopee.vn/product/127666515/56713749370"
+   "shopee": "https://shopee.vn/product/127666515/56713749370",
+   "noi": true
   },
   {
    "ma": "ch520",

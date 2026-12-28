@@ -6,7 +6,7 @@ const D=JSON.parse(fs.readFileSync(path.join(__dirname,'san-pham.json'),'utf8'))
 for(const p of D.sp){const t=p.ma||p.ten;
  if(!/^[a-z0-9]+$/.test(p.ma||''))loi.push(t+': ma chỉ gồm chữ thường và số');if(ma.has(p.ma))loi.push(t+': trùng ma');ma.add(p.ma);
  for(const k of['ten','loai','shop'])if(!p[k])loi.push(t+': thiếu '+k);
- if(p.id){if(!/^\d{17,20}$/.test(p.id))loi.push(t+': id sai');if(id.has(p.id))loi.push(t+': trùng id');id.add(p.id)}else if(!p.link)loi.push(t+': thiếu id và link');
+ if(p.id){if(!/^\d{17,20}$/.test(p.id))loi.push(t+': id sai');if(id.has(p.id))loi.push(t+': trùng id');id.add(p.id)}else if(!p.link&&!/^https:\/\/shopee\.vn\/product\/\d+\/\d+$/.test(p.shopee||''))loi.push(t+': thiếu id, link hoặc link Shopee đúng món');
  if(p.link&&!/^https:\/\//.test(p.link))loi.push(t+': link phải là https');
  if(!p.anh||!fs.existsSync(path.join(g,p.anh)))loi.push(t+': thiếu ảnh '+p.anh);if(p.video&&!fs.existsSync(path.join(g,p.video)))loi.push(t+': thiếu video');
  if(!/^\d{4}-\d\d-\d\d$/.test(p.them||''))loi.push(t+': them phải là YYYY-MM-DD');}
