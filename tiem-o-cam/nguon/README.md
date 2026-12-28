@@ -14,4 +14,4 @@ Món chỉ bán trên Shopee: để `id` "" và bắt buộc có `shopee` đúng
 `ghim`: 1 để món đứng đầu các kệ (món Thanh tự gửi). Không tự bỏ hay tự thêm.
 Phần mềm: chỉ nhận gian hàng chính hãng hoặc được hãng ủy quyền, có nhãn Mall. Không đưa tài khoản dùng chung, key "vĩnh viễn" giá rẻ.
 `chiase`: link chia sẻ Thanh gửi, chỉ dùng trên điện thoại vì máy tính bị TikTok chặn; máy tính dùng link theo `id`. Không xóa.
-`bo`: "ronaldo" để món lên kệ "Góc Ronaldo". Chỉ nhận hàng chính hãng: đồ CR7 thật hoặc dòng Nike Mercurial; bỏ giày, áo nhái, đồ in lậu. Không ghi là hàng CR7 nếu không phải.
+`bo`: "ronaldo" để món lên kệ "Góc Ronaldo". Chỉ nhận hàng chính hãng: đồ CR7 thật, dòng Nike Mercurial, đồ Dreame (Ronaldo là đại sứ toàn cầu từ 5/2026) hoặc hãng khác đang có hợp tác chính thức đã kiểm tra nguồn; bỏ giày, áo nhái, đồ in lậu. Không ghi là hàng CR7 nếu không phải.

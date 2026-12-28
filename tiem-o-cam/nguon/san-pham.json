@@ -2,7 +2,119 @@
  "ngay": "28/12/2026",
  "sp": [
   {
-   "ma": "vapor16tf", "bo": "ronaldo",
+   "ma": "dreamel50",
+   "bo": "ronaldo",
+   "ten": "Robot hút bụi lau nhà Dreame L50 Ultra CE",
+   "loai": "Gia dụng",
+   "shop": "Dreame Vietnam",
+   "mall": true,
+   "id": "1733044400983213351",
+   "link": "",
+   "shopee": "",
+   "gia": "16.560.000đ",
+   "anh": "dreamel50.jpg",
+   "y": [
+    "Lực hút tối đa 25.000 Pa",
+    "Tự giặt giẻ bằng nước nóng 80°C",
+    "Trạm sạc tự hút rác, túi 3,2 lít"
+   ],
+   "luu": "Chổi Tricut bán rời, không kèm máy. Hộp đã bóc seal thì shop không nhận trả vì đổi ý.",
+   "them": "2026-12-28",
+   "ban": 1800,
+   "kin": true,
+   "noi": true,
+   "ghim": 1,
+   "chiase": "https://vt.tiktok.com/ZS9mMWpdrYkh7-hgxQK/"
+  },
+  {
+   "ma": "dreameglory",
+   "bo": "ronaldo",
+   "ten": "Máy sấy tóc Dreame Hair Glory Standard",
+   "loai": "Gia dụng",
+   "shop": "Dreame Vietnam",
+   "mall": false,
+   "id": "1729594112440174887",
+   "link": "",
+   "shopee": "",
+   "gia": "2.370.000đ",
+   "anh": "dreameglory.jpg",
+   "y": [
+    "Nhẹ 345 g, công suất 1.600 W",
+    "4 chế độ nhiệt, 2 tốc độ gió",
+    "Bảo hành 24 tháng theo tin bán"
+   ],
+   "luu": "Có màu hồng và trắng, chọn đúng màu khi đặt. Kiểm tra chân cắm trước khi mua.",
+   "them": "2026-12-28",
+   "ban": 1382
+  },
+  {
+   "ma": "dreameh13",
+   "bo": "ronaldo",
+   "ten": "Máy hút bụi lau sàn Dreame H13 FlexReach",
+   "loai": "Gia dụng",
+   "shop": "Dreame Vietnam",
+   "mall": false,
+   "id": "1729900606390962471",
+   "link": "",
+   "shopee": "",
+   "gia": "7.497.100đ",
+   "anh": "dreameh13.jpg",
+   "y": [
+    "Lực hút 18.000 Pa",
+    "Ngả phẳng 180° để lau gầm thấp",
+    "Tự giặt và sấy cuộn lăn"
+   ],
+   "luu": "Máy nặng khoảng 5,1 kg. Chạy tối đa khoảng 50 phút, sạc 4 giờ.",
+   "them": "2026-12-28",
+   "ban": 1441
+  },
+  {
+   "ma": "dreamed20",
+   "bo": "ronaldo",
+   "ten": "Robot hút bụi lau nhà Dreame D20 Ultra",
+   "loai": "Gia dụng",
+   "shop": "Dreame Vietnam",
+   "mall": false,
+   "id": "1731175112401782055",
+   "link": "",
+   "shopee": "",
+   "gia": "8.840.100đ",
+   "anh": "dreamed20.jpg",
+   "y": [
+    "Lực hút 13.000 Pa",
+    "Tự nâng giẻ 10,5 mm khi gặp thảm",
+    "Trạm tự hút rác, giặt và sấy giẻ"
+   ],
+   "luu": "Cần chỗ đặt trạm sạc cố định gần ổ điện. Chọn đúng màu khi đặt.",
+   "them": "2026-12-28",
+   "ban": 1174,
+   "kin": true
+  },
+  {
+   "ma": "dreamed30",
+   "bo": "ronaldo",
+   "ten": "Robot hút bụi lau nhà Dreame D30 Ultra CE",
+   "loai": "Gia dụng",
+   "shop": "Dreame Vietnam",
+   "mall": false,
+   "id": "1729988689507682599",
+   "link": "",
+   "shopee": "",
+   "gia": "10.104.100đ",
+   "anh": "dreamed30.jpg",
+   "y": [
+    "Lực hút 25.000 Pa",
+    "Hai giẻ lau xoay, tự nâng 10,5 mm",
+    "Trạm tự hút rác, giặt và sấy giẻ"
+   ],
+   "luu": "Có màu đen và trắng. Bản D30 Ultra thường là mẫu khác, xem kỹ tên khi đặt.",
+   "them": "2026-12-28",
+   "ban": 1020,
+   "kin": true
+  },
+  {
+   "ma": "vapor16tf",
+   "bo": "ronaldo",
    "ten": "Giày đá bóng Nike Vapor 16 Academy TF",
    "loai": "Thể thao",
    "shop": "Gian hàng trên Shopee",
@@ -23,7 +135,8 @@
    "noi": true
   },
   {
-   "ma": "vapor16pro", "bo": "ronaldo",
+   "ma": "vapor16pro",
+   "bo": "ronaldo",
    "ten": "Giày đá bóng Nike Vapor 16 Pro TF",
    "loai": "Thể thao",
    "shop": "AZZURRO SPORT",
@@ -44,7 +157,8 @@
    "noi": true
   },
   {
-   "ma": "superfly10", "bo": "ronaldo",
+   "ma": "superfly10",
+   "bo": "ronaldo",
    "ten": "Giày đá bóng trẻ em Nike Superfly 10 Club TF",
    "loai": "Thể thao",
    "shop": "AZZURRO SPORT",
