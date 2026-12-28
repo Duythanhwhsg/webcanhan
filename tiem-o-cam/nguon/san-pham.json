@@ -7,17 +7,18 @@
    "loai": "Sạc và pin",
    "shop": "UGREEN Vietnam Shop",
    "id": "1731318560699549485",
-   "gia": "219.000đ",
+   "gia": "252.649đ",
    "anh": "nx30.jpg",
    "y": [
     "Hai cổng USB-C và một cổng USB-A",
     "Tổng công suất tối đa 30W",
     "Công nghệ GaN, dáng nhỏ"
    ],
-   "luu": "Ảnh là bản chân cắm Anh. Khi đặt, bạn chọn loại chân cắm hợp ổ điện nhà mình.",
-   "mall": false,
+   "luu": "Giá của bản đen chân dẹt, không kèm cáp. Shop ghi: cắm nhiều máy cùng lúc thì không sạc nhanh.",
+   "mall": true,
    "link": "",
-   "them": "2026-12-28"
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1454455021/56502939507"
   },
   {
    "ma": "x524",
@@ -35,7 +36,8 @@
    "luu": "Trang bán gộp cả X524 45W và X614 65W, bạn chọn đúng phân loại.",
    "mall": false,
    "link": "",
-   "them": "2026-12-28"
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/19417109/44314466821"
   },
   {
    "ma": "uno65",
@@ -53,7 +55,8 @@
    "luu": "319.000đ là giá phân loại thấp nhất, trang bán có cả bản 30W và 65W.",
    "mall": false,
    "link": "",
-   "them": "2026-12-28"
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/325696535/25931612034"
   },
   {
    "ma": "nx65",
@@ -71,7 +74,8 @@
    "luu": "Củ sạc không kèm cáp.",
    "mall": false,
    "link": "",
-   "them": "2026-12-28"
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1454455021/28825742477"
   },
   {
    "ma": "mag10",
@@ -161,7 +165,8 @@
    "luu": "Trang bán gộp bản 100W, 130W và 200W với giá khác nhau.",
    "mall": false,
    "link": "",
-   "them": "2026-12-28"
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/19417109/43670945941"
   },
   {
    "ma": "pb165",
@@ -179,7 +184,8 @@
    "luu": "165W là tổng các cổng, một cổng tối đa 100W.",
    "mall": false,
    "link": "",
-   "them": "2026-12-28"
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/19417109/43670945941"
   },
   {
    "ma": "vention",
@@ -217,7 +223,8 @@
    ],
    "luu": "Loa nhỏ, hợp phòng riêng hoặc mang đi.",
    "them": "2026-12-27",
-   "video": "v-jblgo4.mp4"
+   "video": "v-jblgo4.mp4",
+   "shopee": "https://shopee.vn/product/64903618/24742782696"
   },
   {
    "ma": "goojodoq",
@@ -275,7 +282,8 @@
    ],
    "luu": "Shop là nhà bán lẻ. Tai nghe không có chống ồn chủ động.",
    "them": "2026-12-27",
-   "video": "v-ch520.mp4"
+   "video": "v-ch520.mp4",
+   "shopee": "https://shopee.vn/product/799171984/24706736317"
   },
   {
    "ma": "clublu",
@@ -315,7 +323,8 @@
    "them": "2026-12-27",
    "video": "v-qpow3.mp4",
    "net": true,
-   "kin": true
+   "kin": true,
+   "shopee": "https://shopee.vn/product/1103428920/28883529804"
   },
   {
    "ma": "bonne45",
@@ -415,7 +424,8 @@
    ],
    "luu": "Đây là bản không nghe nhạc. Shop là nhà bán lẻ.",
    "them": "2026-12-27",
-   "video": "v-garmin165.mp4"
+   "video": "v-garmin165.mp4",
+   "shopee": "https://shopee.vn/product/71005857/25421191720"
   },
   {
    "ma": "pace4",
@@ -435,7 +445,8 @@
    "luu": "Còn ít hàng. Shop là nhà bán lẻ.",
    "them": "2026-12-27",
    "video": "v-pace4.mp4",
-   "net": true
+   "net": true,
+   "shopee": "https://shopee.vn/product/1373219940/54918419586"
   },
   {
    "ma": "ug20",
@@ -494,7 +505,8 @@
    ],
    "luu": "Chỉ có củ, chưa kèm cáp thì bạn cần mua thêm.",
    "them": "2026-12-27",
-   "video": "v-cd137.mp4"
+   "video": "v-cd137.mp4",
+   "shopee": "https://shopee.vn/product/18692419/41600885739"
   },
   {
    "ma": "essager",
@@ -556,7 +568,8 @@
    "luu": "CC-9 là hai đầu Type-C, CL-9 là đầu Lightning.",
    "them": "2026-12-27",
    "video": "v-cc9.mp4",
-   "net": true
+   "net": true,
+   "shopee": "https://shopee.vn/product/1511559893/43103023800"
   },
   {
    "ma": "catlgd",
@@ -595,7 +608,8 @@
    ],
    "luu": "Xem kích thước đệm tai nếu bạn đeo lâu.",
    "them": "2026-12-27",
-   "video": "v-max5c.mp4"
+   "video": "v-max5c.mp4",
+   "shopee": "https://shopee.vn/product/202442663/27614329655"
   },
   {
    "ma": "rb120",

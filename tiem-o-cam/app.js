@@ -22,7 +22,9 @@ function danhGia(a){
 // Nút mua LUÔN mở đúng sản phẩm: link riêng (có hoa hồng) nếu đã dán, không thì trang sản phẩm theo ID. Không bao giờ mở trang kênh.
 const laLink=x=>/^https:\/\/\S+$/.test(x||'');
 const laKenh=x=>/^https:\/\/([a-z]+\.)?tiktok\.com\/@[^/?#]+\/?([?#].*)?$/i.test(x||'');
-const linkMua=p=>laLink(p.link)&&!laKenh(p.link)?p.link:/^\d+$/.test(p.id||'')?'https://www.tiktok.com/view/product/'+p.id:'';
+const linkMua=p=>laLink(p.link)&&!laKenh(p.link)?p.link:/^\d+$/.test(p.id||'')?'https://shop.tiktok.com/vn/pdp/'+p.id:'';
+// Shopee: link đúng món nếu đã dán, không thì mở trang tìm kiếm theo tên món
+const linkShopee=p=>laLink(p.shopee)?p.shopee:'https://shopee.vn/search?keyword='+encodeURIComponent(p.ten);
 
 const TAI='https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/tai-app/';
 // Khung trang: dùng cho cả lần đăng đầu và khi bấm Lưu ở mục Quản lý
@@ -51,7 +53,7 @@ function loc(L,{q='',cat='Tất cả',mall=false,gia='',xep='re'}={}){
 }
 const moiNhat=L=>{const n=L.reduce((m,p)=>!p.an&&(p.them||'')>m?p.them:m,'');return{ngay:n,L:loc(L.filter(p=>p.them===n&&n),{})}};
 const ngayVN=n=>n.split('-').reverse().slice(0,2).map(Number).join('/');
-if(typeof module!=='undefined')module.exports={moiNhat,ngayVN,giaSo,loc,laKenh,danhGia,trang,linkMua,HOI,boDau};
+if(typeof module!=='undefined')module.exports={moiNhat,ngayVN,giaSo,loc,laKenh,danhGia,trang,linkMua,linkShopee,HOI,boDau};
 
 if(typeof document!=='undefined'){
 const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent);
@@ -87,12 +89,12 @@ const VE={
 <div class="loc"><label>Khoảng giá<select id="kg">${lc([['','Mọi giá'],['0-100','Dưới 100.000đ'],['100-300','100.000 đến 300.000đ'],['300-1000','300.000 đến 1 triệu'],['1000','Từ 1 triệu']],S.gia)}</select></label><label>Sắp xếp<select id="xep">${lc([['re','Giá thấp trước'],['moi','Mới lên trước'],['dat','Giá cao trước'],['mall','Có nhãn Mall trước']],S.xep)}</select></label></div>
 <label class="ck"><input type="checkbox" id="o"${S.mall?' checked':''}> Chỉ món đã thấy nhãn Mall</label><p class="mut" id="n" aria-live="polite"></p><div class="grid" id="g"></div><p class="mut" style="margin-top:20px;font-size:14px">Giá tham khảo ngày ${esc(D.ngay)}, có thể đổi theo phân loại và khuyến mãi.</p></section>`;
  $('q').oninput=e=>{S.q=e.target.value;luoi()};$('q').onkeydown=e=>{if(e.key==='Enter'){e.target.blur();$('tatca').scrollIntoView()}};$('o').onchange=e=>{S.mall=e.target.checked;luoi()};$('kg').onchange=e=>{S.gia=e.target.value;luoi()};$('xep').onchange=e=>{S.xep=e.target.value;luoi()};luoi()},
-'mon':()=>{const p=mon(),l=linkMua(p),sp=laLink(p.shopee)?p.shopee:'',K=loc(D.sp,{cat:p.loai}).filter(x=>x!==p).slice(0,4);xemQua=[p.ma,...xemQua.filter(x=>x!==p.ma)].slice(0,8);ghi('mds-xem',xemQua);
+'mon':()=>{const p=mon(),l=linkMua(p),sp=linkShopee(p),K=loc(D.sp,{cat:p.loai}).filter(x=>x!==p).slice(0,4);xemQua=[p.ma,...xemQua.filter(x=>x!==p.ma)].slice(0,8);ghi('mds-xem',xemQua);
 $('app').innerHTML=`<section class="b ct"><div class="ca"><div class="pic">${anh(p)}${p.mall?'<b class="mall">Mall</b>':''}</div>${tim(p)}${p.video?`<button type="button" class="btn vd" data-xem="${esc(p.ma)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Xem video 12 giây</button>`:''}</div>
-<div><a class="lui" href="#san-pham">Về cửa hàng</a><h2>${esc(p.ten)}</h2><p class="gia to">${p.gia?esc(p.gia):'Xem giá trên sàn'}</p>${p.gia?`<p class="mut nho">Giá tham khảo ${esc(D.ngay)}, xem lại trên trang bán</p>`:''}
+<div><a class="lui" href="#san-pham">Về cửa hàng</a><h2>${esc(p.ten)}</h2><p class="gia to">${p.gia?esc(p.gia):'Xem giá trên sàn'}</p>${p.gia?`<p class="mut nho">Giá tham khảo ${esc(D.ngay)}, lấy từ TikTok Shop. Giá Shopee có thể khác.</p>`:''}
 <div class="sh"><div><span>Gian hàng</span><b>${esc(p.shop)}</b></div><p>${p.mall?`Đã thấy nhãn Mall ngày ${esc(D.ngay)}.`:'Chưa xác nhận nhãn Mall. Bạn nên kiểm tra trước khi đặt.'}</p><button type="button" class="btn" data-kt="${esc(p.ma)}">Kiểm tra shop này</button></div>
 <ul>${(p.y||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.net?'<p class="mut nho">Ảnh đã làm nét từ ảnh nhỏ, chi tiết và chữ có thể khác nhẹ. Bạn xem ảnh gốc trên trang bán.</p>':''}${p.luu?`<p class="can"><b>Cần biết:</b> ${esc(p.luu)}</p>`:''}
-<div class="mua">${l?`<a class="btn go" href="${esc(l)}" target="_blank" rel="sponsored noopener">Mua trên TikTok Shop</a>`:''}${sp?`<a class="btn" href="${esc(sp)}" target="_blank" rel="sponsored noopener">Shopee</a>`:''}</div></div></section>${K.length?`<section class="b" style="padding-top:0"><h2>Cùng nhóm ${esc(p.loai.toLowerCase())}</h2><div class="grid">${K.map(the).join('')}</div></section>`:''}`},
+<div class="mua">${l?`<a class="btn go" href="${esc(l)}" target="_blank" rel="sponsored noopener">Mua trên TikTok Shop</a>`:''}<a class="btn spe" href="${esc(sp)}" target="_blank" rel="sponsored noopener">${laLink(p.shopee)?'Mua trên Shopee':'Tìm trên Shopee'}</a></div></div></section>${K.length?`<section class="b" style="padding-top:0"><h2>Cùng nhóm ${esc(p.loai.toLowerCase())}</h2><div class="grid">${K.map(the).join('')}</div></section>`:''}`},
 'kiem-tra':()=>{$('app').innerHTML=`<section class="b chk"><div><h2>Shop này có đáng tin không?</h2><label for="mon" class="mut">Món bạn định mua</label><select id="mon"><option value="">Món khác, không có trong app</option>${D.sp.filter(p=>!p.an).map(p=>`<option value="${esc(p.ma)}"${p.ma===S.mon?' selected':''}>${esc(p.ten)}</option>`).join('')}</select><p class="mut" id="gy" style="margin-top:10px"></p><div id="hoi"></div></div><div id="kq" aria-live="polite"></div></section>`;
  $('mon').onchange=e=>{S.mon=e.target.value;S.tra={};goiY();cauHoi();ketQua()};goiY();cauHoi();ketQua()},
 'huong-dan':()=>{$('app').innerHTML=`<section class="b"><h2>Bốn việc nên làm khi mua</h2><ol class="steps"><li><h3>Tìm nhãn Mall</h3><p>TikTok Shop và Shopee gắn chữ “Mall” cho hãng hoặc nhà bán đã qua xét duyệt. Lazada dùng chữ “LazMall”.</p></li><li><h3>Đọc đúng tên shop</h3><p>Shop nhái hay đặt tên gần giống. So từng chữ với tên shop ghi trong app.</p></li><li><h3>Hỏi bảo hành</h3><p>Ai bảo hành, bao lâu, có hóa đơn không. Lưu lại tin nhắn trả lời của shop.</p></li><li><h3>Quay lúc mở hộp</h3><p>Quay liền mạch từ khi hộp còn dán kín. Đây là bằng chứng khi cần đổi trả.</p></li></ol></section>
