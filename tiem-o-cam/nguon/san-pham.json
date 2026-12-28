@@ -1066,6 +1066,29 @@
    ],
    "luu": "Hỏi shop dung lượng thực và tem hợp quy trước khi đặt.",
    "them": "2026-12-27"
+  },
+  {
+   "ma": "ms365",
+   "ten": "Microsoft 365 Personal 12 tháng",
+   "loai": "Phần mềm",
+   "shop": "Microsoft Việt Nam",
+   "mall": true,
+   "id": "1733014327415375451",
+   "link": "",
+   "gia": "1.602.900đ",
+   "anh": "ms365.jpg",
+   "kin": true,
+   "y": [
+    "Word, Excel, PowerPoint, Outlook",
+    "1 người dùng, tối đa 5 thiết bị",
+    "Kèm 1 TB lưu trữ OneDrive"
+   ],
+   "luu": "Dùng 12 tháng rồi gia hạn, không phải bản vĩnh viễn. Máy tính cần Windows 10 trở lên hoặc macOS 14 trở lên.",
+   "them": "2026-12-28",
+   "shopee": "",
+   "noi": true,
+   "ban": 824,
+   "ghim": 1
   }
  ]
 }
