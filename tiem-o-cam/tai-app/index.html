@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tải app Tiệm Ổ Cắm</title>
+<meta name="description" content="Cài app Tiệm Ổ Cắm trên Android, iPhone và máy tính.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#d3202a">
+<meta property="og:title" content="Tải app Tiệm Ổ Cắm"><meta property="og:description" content="Phụ kiện công nghệ, mỗi ngày có món mới."><meta property="og:image" content="https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/chia-se.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../logo.svg"><link rel="apple-touch-icon" href="../icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../app.css">
+<style>body{padding-bottom:0}.ta{background:#ffd34d;color:#2b1a18}.ta h1{color:inherit}.ta p{margin:12px 0 20px;max-width:40ch}.ta .btn{min-height:58px;padding:0 28px;font-size:19px;font-weight:800}
+.ta .b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,64px);align-items:center}.ta img{width:min(100%,300px);height:auto;border-radius:22%;margin:auto}
+.mm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px}.mm ol{padding-left:20px;margin:10px 0 14px}.mm li{margin-bottom:6px}
+@media(max-width:640px){.ta .b{grid-template-columns:minmax(0,1fr);text-align:center}.ta img{order:-1;width:170px}.ta p{margin-inline:auto}}</style></head><body>
+<header class="b top"><a class="hieu" href="../"><img src="../logo.svg" alt="" width="40" height="40"><b>Tiệm Ổ Cắm</b></a><a class="tai" href="../">Vào tiệm</a></header>
+<main><section class="ta"><div class="b"><div><h1>Tải app Tiệm Ổ Cắm</h1><p id="goi" role="status">Mở app là thấy món mới trong ngày, không cần cập nhật lại.</p><a class="btn go" id="nut" href="TiemOCam.apk" download>Tải cho Android</a></div><img src="../icon-512.png" alt="Biểu tượng app Tiệm Ổ Cắm" width="300" height="300"></div></section>
+<section class="b mm"><div id="and"><h2>Android</h2><ol><li>Bấm <b>Tải cho Android</b>.</li><li>Mở file <b>TiemOCam.apk</b> vừa tải.</li><li>Máy hỏi thì cho phép cài từ trình duyệt, rồi bấm <b>Cài đặt</b>.</li></ol><p class="mut nho">Cần Android 7 trở lên. App không có trên CH Play nên máy sẽ hiện cảnh báo.</p></div>
+<div id="ios"><h2>iPhone, iPad</h2><ol><li>Mở trang <a href="../">Tiệm Ổ Cắm</a> bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b>.</li><li>Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</li></ol></div>
+<div id="pc"><h2>Máy tính</h2><ol><li>Mở trang <a href="../">Tiệm Ổ Cắm</a> bằng Chrome hoặc Edge.</li><li>Bấm biểu tượng <b>Cài đặt</b> ở cuối thanh địa chỉ.</li></ol></div></section></main>
+<script>
+const u=navigator.userAgent,n=document.getElementById('nut'),g=document.getElementById('goi'),ios=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1,nhung=/Zalo|FBAN|FBAV|Messenger|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(u);
+const toi=i=>e=>{e.preventDefault();document.getElementById(i).scrollIntoView({behavior:'smooth',block:'center'})};
+if(ios){n.textContent='Xem 3 bước cài';n.removeAttribute('download');n.href='#ios';n.onclick=toi('ios');if(nhung)g.textContent='Bạn đang mở trong ứng dụng khác. Hãy mở link này bằng Safari để cài.'}
+else if(/Android/.test(u)){if(nhung){g.textContent='Bạn đang mở trong ứng dụng khác. Bấm nút để chuyển sang Chrome rồi tải.';n.textContent='Mở bằng Chrome';n.removeAttribute('download');n.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end'}else n.addEventListener('click',()=>g.textContent='Đang tải. Tải xong, bạn mở file rồi bấm Cài đặt.')}
+else{let k=null;n.textContent='Xem cách cài trên máy tính';n.removeAttribute('download');n.href='#pc';n.onclick=async e=>{e.preventDefault();if(k){const x=k;k=null;await x.prompt()}else toi('pc')(e)};addEventListener('beforeinstallprompt',e=>{e.preventDefault();k=e;n.textContent='Cài app'})}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(()=>{});
+</script></body></html>

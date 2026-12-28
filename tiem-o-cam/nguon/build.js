@@ -1,0 +1,12 @@
+// Chạy: node nguon/build.js  → kiểm tra san-pham.json rồi ghi lại ../index.html
+const fs=require('fs'),path=require('path'),g=path.join(__dirname,'..'),{trang}=require('../app.js');
+const D=JSON.parse(fs.readFileSync(path.join(__dirname,'san-pham.json'),'utf8')),loi=[],ma=new Set(),id=new Set();
+for(const p of D.sp){const t=p.ma||p.ten;
+ if(!/^[a-z0-9]+$/.test(p.ma||''))loi.push(t+': ma chỉ gồm chữ thường và số');if(ma.has(p.ma))loi.push(t+': trùng ma');ma.add(p.ma);
+ for(const k of['ten','loai','shop'])if(!p[k])loi.push(t+': thiếu '+k);
+ if(p.id){if(!/^\d{17,20}$/.test(p.id))loi.push(t+': id sai');if(id.has(p.id))loi.push(t+': trùng id');id.add(p.id)}else if(!p.link)loi.push(t+': thiếu id và link');
+ if(p.link&&!/^https:\/\//.test(p.link))loi.push(t+': link phải là https');
+ if(!p.anh||!fs.existsSync(path.join(g,p.anh)))loi.push(t+': thiếu ảnh '+p.anh);if(p.video&&!fs.existsSync(path.join(g,p.video)))loi.push(t+': thiếu video');
+ if(!/^\d{4}-\d\d-\d\d$/.test(p.them||''))loi.push(t+': them phải là YYYY-MM-DD');}
+if(loi.length){console.error(loi.join('\n'));process.exit(1)}
+fs.writeFileSync(path.join(g,'index.html'),trang(D));console.log('OK',D.sp.filter(p=>!p.an).length,'món');
