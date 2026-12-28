@@ -13,3 +13,4 @@ Món chỉ bán trên Shopee: để `id` "" và bắt buộc có `shopee` đúng
 `nguongia`: nơi đã xem giá nếu không phải TikTok Shop. `noi`: true để lên kệ "Nổi tiếng, bán chạy". `ban`: số đã bán (số nguyên), chỉ ghi khi đã thấy; `nguonban`: nơi thấy số đó nếu không phải TikTok Shop.
 `ghim`: 1 để món đứng đầu các kệ (món Thanh tự gửi). Không tự bỏ hay tự thêm.
 Phần mềm: chỉ nhận gian hàng chính hãng hoặc được hãng ủy quyền, có nhãn Mall. Không đưa tài khoản dùng chung, key "vĩnh viễn" giá rẻ.
+`chiase`: link chia sẻ Thanh gửi, chỉ dùng trên điện thoại vì máy tính bị TikTok chặn; máy tính dùng link theo `id`. Không xóa.
