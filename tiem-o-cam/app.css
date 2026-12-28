@@ -99,3 +99,23 @@ article{position:relative}.the{color:inherit;text-decoration:none;display:block}
 
 .mua{flex-wrap:wrap}.mua .btn{flex:1 1 200px;min-height:52px;font-size:17px}.btn.spe{background:#fff;color:#c13515;border:2px solid #ee4d2d;font-weight:800}@media(max-width:480px){.mua .btn{flex:1 1 0;font-size:15px;padding:0 8px;text-align:center}}
 .cai{background:#ffd34d;color:#2b1a18;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 20px;font-weight:600}.cai p{margin:0}.cai button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#2b1a18;color:#fff;font-weight:700}
+/* Nút 3D: mặt nút nổi trên cạnh dày, bấm thì lún xuống */
+.btn,.fil button,.q button,.ng button,.heart,.tai,.cai button{--canh:light-dark(#d9bfb9,#0c0706);--cao:4px;position:relative;box-shadow:0 var(--cao) 0 var(--canh),0 calc(var(--cao) + 4px) 10px -4px #1b121155,inset 0 1.5px 0 #ffffff80;transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s,filter .14s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn,.fil button,.q button{background:light-dark(#fff,#33211f)}
+.btn.go{--canh:#8f121a;--cao:5px;background:linear-gradient(#ea3a44,#cf1d27);border-color:#cf1d27;overflow:hidden;box-shadow:0 var(--cao) 0 var(--canh),0 calc(var(--cao) + 5px) 14px -4px #8f121a80,inset 0 2px 0 #ffffff59}
+.btn.spe{--canh:#b8391c;--cao:5px;background:linear-gradient(#ff7350,#d9401f);border-color:#d9401f;color:#fff;text-shadow:0 1px 1px #7a1f0a80}
+.tai{--canh:#c08f0c;background:linear-gradient(#ffe07a,#ffcb2e)}
+.ng button{--canh:#d49d14;--cao:6px;background:linear-gradient(#ffe07a,#ffcb2e)}
+.fil button[aria-pressed=true],.q button[aria-pressed=true]{--cao:1px;transform:translateY(3px);background:var(--ink);color:var(--bg)}
+.cai button{--canh:#000}.heart{--cao:3px}.heart[aria-pressed=true]{animation:tim .4s}
+.fil,.q div{row-gap:12px}.mua{padding-bottom:16px}.act{padding-bottom:6px}.ng{row-gap:18px}
+@media(hover:hover){.btn:hover,.fil button:not([aria-pressed=true]):hover,.q button:not([aria-pressed=true]):hover,.ng button:hover,.tai:hover,.heart:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.ng button:hover span{transform:perspective(300px) rotateX(10deg) rotateY(-14deg) scale(1.08)}}
+.ng span{transition:transform .25s}
+.btn:active,.fil button:active,.q button:active,.ng button:active,.tai:active,.heart:active,.cai button:active{transform:translateY(var(--cao));box-shadow:0 0 0 var(--canh),inset 0 2px 4px #0003;transition-duration:.05s}
+.mua .go::after,.ta .btn.go::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:28%;background:linear-gradient(90deg,#fff0,#ffffff80,#fff0);transform:skewX(-20deg);animation:lap 4.5s ease-in-out infinite;pointer-events:none}
+.ta .btn.go{animation:nhun 2.4s ease-in-out infinite}.ta .btn.go:hover,.ta .btn.go:active{animation:none}
+@keyframes lap{0%,60%{left:-40%}85%,100%{left:130%}}
+@keyframes nhun{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+@keyframes tim{40%{transform:scale(1.3)}70%{transform:scale(.92)}}
+.heart{position:absolute}@media(max-width:759px){.mua{bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
