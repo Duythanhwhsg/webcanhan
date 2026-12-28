@@ -131,3 +131,15 @@ article{position:relative}.the{color:inherit;text-decoration:none;display:block}
 .hh dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.hh dl div{background:var(--soft);border-radius:16px;padding:14px 16px}.hh dt{font-size:14px;color:var(--mut)}.hh dd{margin:0;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}.hh .tien p{margin:8px 0}
 .so{list-style:none;padding:0;margin:0}.so li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.so b,.so span,.so small{display:block}.so b{font-size:18px}.so .lk{min-height:44px}.so .btn[aria-pressed=true]{background:#0f6b3c;border-color:#0f6b3c;color:#fff;--canh:#08401f}.so small{color:var(--mut);font-size:14px}.an{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .chu{display:inline-block;color:#ffd34d;padding:12px 0}#tk{min-height:26px;margin-top:16px;font-weight:600;font-size:15px}
+
+/* nút mũi tên 3D sang trái, sang phải */
+.kd h2 small{font-size:15px;font-weight:600;color:var(--mut);margin-left:10px;white-space:nowrap}.ke .kd,.re .kd{align-items:center}.cap{display:flex;gap:10px;flex:none}
+.mui{--canh:#c08f0c;--cao:5px;width:48px;height:46px;flex:none;display:grid;place-items:center;padding:0;border:0;border-radius:14px;background:linear-gradient(#ffe07a,#ffc61f);color:#2b1a18;box-shadow:0 var(--cao) 0 var(--canh),0 calc(var(--cao) + 5px) 12px -4px #1b121166,inset 0 2px 0 #ffffffa6;transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s,filter .14s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mui svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 0 #ffffff8c)}
+.mui:active:not(:disabled){transform:translateY(var(--cao));box-shadow:0 0 0 var(--canh),inset 0 2px 5px #0003;transition-duration:.05s}
+.mui:disabled{--canh:light-dark(#d5c8c5,#0c0706);background:light-dark(#efe6e4,#33211f);color:light-dark(#a58f8a,#7d6662);cursor:default;--cao:2px;transform:translateY(3px)}
+@media(hover:hover){.mui:hover:not(:disabled):not(:active){transform:translateY(-2px);filter:brightness(1.05)}.mui.phai:hover:not(:disabled) svg{transform:translateX(2px)}.mui.trai:hover:not(:disabled) svg{transform:translateX(-2px)}}.mui svg{transition:transform .15s}
+.kh{position:relative}.kh .mui{position:absolute;top:calc(50% - 28px)}.kh .trai{left:8px}.kh .phai{right:8px}
+@media(max-width:420px){.ke .kd h2,.re h2{font-size:20px}.kd h2 small{display:block;margin:2px 0 0;font-size:14px}}
+
+.cap[hidden]{display:none}.cr{padding-top:28px}.cr .mut{margin:4px 0 0;font-size:15px}.cr .ray article{flex-basis:200px}.cr{padding-bottom:28px}

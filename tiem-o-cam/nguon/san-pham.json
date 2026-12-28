@@ -2,6 +2,69 @@
  "ngay": "28/12/2026",
  "sp": [
   {
+   "ma": "vapor16tf", "bo": "ronaldo",
+   "ten": "Giày đá bóng Nike Vapor 16 Academy TF",
+   "loai": "Thể thao",
+   "shop": "Gian hàng trên Shopee",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "2.090.000đ",
+   "anh": "vapor16tf.jpg",
+   "y": [
+    "Sân cỏ nhân tạo 5 đến 7 người",
+    "Đệm Zoom Air ở gót",
+    "Mã trong ảnh: FQ8449-446"
+   ],
+   "luu": "Dòng Vapor 16 Ronaldo mang đầu năm 2026, không phải bản in CR7. Chọn đúng màu, đúng size trên Shopee.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1821823636/45716177001",
+   "nguongia": "Thanh Hùng Futsal",
+   "noi": true
+  },
+  {
+   "ma": "vapor16pro", "bo": "ronaldo",
+   "ten": "Giày đá bóng Nike Vapor 16 Pro TF",
+   "loai": "Thể thao",
+   "shop": "AZZURRO SPORT",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "2.111.000đ",
+   "anh": "vapor16pro.jpg",
+   "y": [
+    "Sân cỏ nhân tạo, cổ thấp",
+    "Thân Flyknit nhẹ, có đệm Zoom Air",
+    "Mã trong ảnh: FQ8687-446"
+   ],
+   "luu": "Dòng Vapor 16 Ronaldo mang đầu năm 2026, không phải bản in CR7. Chọn đúng màu, đúng size trên Shopee.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/437387724/40083624226",
+   "nguongia": "Supersports",
+   "noi": true
+  },
+  {
+   "ma": "superfly10", "bo": "ronaldo",
+   "ten": "Giày đá bóng trẻ em Nike Superfly 10 Club TF",
+   "loai": "Thể thao",
+   "shop": "AZZURRO SPORT",
+   "mall": false,
+   "id": "",
+   "link": "",
+   "gia": "1.939.000đ",
+   "anh": "superfly10.jpg",
+   "y": [
+    "Cho trẻ em, sân cỏ nhân tạo",
+    "Cổ cao ôm cổ chân",
+    "Mã trong ảnh: FZ1610-300"
+   ],
+   "luu": "Dòng Mercurial Ronaldo mang, không phải bản in CR7. Chọn đúng màu, đúng size trên Shopee.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/437387724/55116134567",
+   "nguongia": "Supersports",
+   "noi": true
+  },
+  {
    "ma": "sharp183",
    "ten": "Nồi cơm điện tử Sharp KS-COM183MV 1,8 lít",
    "loai": "Gia dụng",
