@@ -1,0 +1,18 @@
+[package]
+name = "tiem-o-cam"
+version = "1.0.0"
+description = "Tiệm Ổ Cắm: phụ kiện công nghệ"
+authors = ["Nguyễn Duy Thanh"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+open = "5"
+
+[profile.release]
+strip = true
+lto = "thin"
+opt-level = "s"
