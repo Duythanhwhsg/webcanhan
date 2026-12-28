@@ -11,3 +11,4 @@ Nút mua: `link` là link hoa hồng của đúng món; để trống thì mở 
 Món có `net: true` là ảnh đã làm nét từ ảnh nhỏ.
 Món chỉ bán trên Shopee: để `id` "" và bắt buộc có `shopee` đúng món (https://shopee.vn/product/<shop>/<món>).
 `nguongia`: nơi đã xem giá nếu không phải TikTok Shop. `noi`: true để lên kệ "Nổi tiếng, bán chạy". `ban`: số đã bán (số nguyên), chỉ ghi khi đã thấy; `nguonban`: nơi thấy số đó nếu không phải TikTok Shop.
+`ghim`: 1 để món đứng đầu các kệ (món Thanh tự gửi). Không tự bỏ hay tự thêm.
