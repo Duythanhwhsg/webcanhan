@@ -4,8 +4,8 @@
  "short_name": "Duy Thanh",
  "description": "Dự án, kỹ năng và các kênh của Nguyễn Duy Thanh.",
  "lang": "vi",
- "start_url": "./?app=1",
- "scope": "./",
+ "start_url": "./index.html?app=1",
+ "scope": "./index.html",
  "display": "standalone",
  "background_color": "#F4F8FF",
  "theme_color": "#C9DEFF",
@@ -15,7 +15,7 @@
   {"src": "icons/app/app-vien-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
  ],
  "shortcuts": [
-  {"name": "Dự án", "url": "./?app=1#du-an", "icons": [{"src": "icons/app/app-192.png", "sizes": "192x192"}]},
-  {"name": "Liên hệ", "url": "./?app=1#lien-he", "icons": [{"src": "icons/app/app-192.png", "sizes": "192x192"}]}
+  {"name": "Dự án", "url": "./index.html?app=1#du-an", "icons": [{"src": "icons/app/app-192.png", "sizes": "192x192"}]},
+  {"name": "Liên hệ", "url": "./index.html?app=1#lien-he", "icons": [{"src": "icons/app/app-192.png", "sizes": "192x192"}]}
  ]
 }

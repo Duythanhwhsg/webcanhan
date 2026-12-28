@@ -1187,7 +1187,7 @@ const hot=window.claude?.hot,start=d=>{Object.assign(U,d?.U||{});takeKb();U.res=
 // iPhone: chặn tự phóng to khi chạm vào ô nhập (hộp bị tràn hai mép). Người dùng vẫn chụm tay phóng to được
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1){const m=document.querySelector('meta[name=viewport]');if(m&&!/maximum-scale/.test(m.content))m.content+=',maximum-scale=1'}
 // ---- Tự cập nhật: so mã bản đang chạy với phien-ban.json trên mạng, khác thì tải lại. Đang nhập dở thì hỏi trước
-const VER='2.1',BAN='20c16f6c9d';$('#pban').textContent='Phiên bản '+VER+'.';
+const VER='2.1.1',BAN='e05b6498b0';$('#pban').textContent='Phiên bản '+VER+'.';
 {const NB='qlns-ban',co=!BAN.startsWith('@')&&/^http/.test(location.protocol);let dang=0,cho=null;
 const ban=()=>dlg.open||/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName)||[...document.querySelectorAll('#app input:not([type=hidden]):not([type=checkbox]),#app textarea')].some(i=>i.value!==i.defaultValue);
 const nap=async o=>{try{sessionStorage.setItem(NB,o.b+'|'+Date.now())}catch{}try{const g=await navigator.serviceWorker?.getRegistration();if(g)await Promise.race([g.update(),new Promise(y=>setTimeout(y,3000))])}catch{}location.reload()};
