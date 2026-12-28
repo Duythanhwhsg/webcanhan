@@ -1,4 +1,4 @@
-// Tiệm Ổ Cắm. Dữ liệu sản phẩm nằm trong <script id="data"> của index.html.
+// Shop bán đồ công nghệ của Thanh. Dữ liệu sản phẩm nằm trong <script id="data"> của index.html.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const boDau=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
 
@@ -31,15 +31,15 @@ const TAI='https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/tai-app/';
 // Khung trang: dùng cho cả lần đăng đầu và khi bấm Lưu ở mục Quản lý
 function trang(data){return `<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8">
-<title>Tiệm Ổ Cắm</title>
+<title>Shop bán đồ công nghệ của Thanh</title>
 <meta name="claude:search" content="Tiệm phụ kiện công nghệ kiêm app kiểm tra gian hàng trước khi mua phụ kiện công nghệ: trả lời 5 câu hỏi để biết nên mua, hỏi thêm hay tránh. Có cửa hàng xếp giá thấp trước, lọc theo giá, trang chi tiết từng món, món đã lưu, hướng dẫn kiểm tra theo hãng và mục quản lý link cho chủ trang. Màu đỏ vàng, linh vật là chiếc ổ điện cười, dạng catalog tiếp thị liên kết.">
 <meta name="description" content="Kiểm tra gian hàng trước khi mua phụ kiện công nghệ và mở đúng trang bán.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#d3202a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta property="og:title" content="Tiệm Ổ Cắm, shop bán hàng của Thanh"><meta property="og:description" content="Phụ kiện công nghệ từ gian hàng TikTok Shop, mỗi ngày có món mới."><meta property="og:image" content="https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/chia-se.jpg"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css"></head><body>
-<header class="b top"><a class="hieu" href="#san-pham"><img src="logo.svg" alt="" width="40" height="40"><b>Tiệm Ổ Cắm<small>Shop bán hàng của Thanh</small></b></a><nav id="tabs" aria-label="Mục chính"></nav><a class="tai" href="${TAI}">Tải app</a></header>
+<meta name="theme-color" content="#d3202a"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta property="og:title" content="Shop bán đồ công nghệ của Thanh"><meta property="og:description" content="Phụ kiện công nghệ từ gian hàng TikTok Shop, mỗi ngày có món mới."><meta property="og:image" content="https://duythanhwhsg.github.io/webcanhan/tiem-o-cam/chia-se.jpg"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="app.css"></head><body>
+<header class="b top"><a class="hieu" href="#san-pham"><img src="logo.svg" alt="" width="40" height="40"><b>Shop bán đồ công nghệ<small>của Thanh</small></b></a><nav id="tabs" aria-label="Mục chính"></nav><a class="tai" href="${TAI}">Tải app</a></header>
 <main id="app"></main>
-<footer class="b"><p class="hieu"><img src="logo.svg" alt="" width="44" height="44"><b>Tiệm Ổ Cắm</b></p><p><b>Trang này có tiếp thị liên kết.</b> Khi bạn mua qua nút trên trang, người giới thiệu có thể nhận hoa hồng từ sàn.</p><p>Đơn hàng, giao hàng và đổi trả do shop trên TikTok Shop hoặc Shopee xử lý. Kết quả kiểm tra là gợi ý, không phải xác nhận hàng thật hay giả.</p></footer>
+<footer class="b"><p class="hieu"><img src="logo.svg" alt="" width="44" height="44"><b>Shop bán đồ công nghệ của Thanh</b></p><p><b>Trang này có tiếp thị liên kết.</b> Khi bạn mua qua nút trên trang, người giới thiệu có thể nhận hoa hồng từ sàn.</p><p>Đơn hàng, giao hàng và đổi trả do shop trên TikTok Shop hoặc Shopee xử lý. Kết quả kiểm tra là gợi ý, không phải xác nhận hàng thật hay giả.</p></footer>
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g,'\\u003c')}</script>
 <script src="app.js"></script></body></html>
 `}
@@ -85,7 +85,7 @@ const goiY=()=>{const p=D.sp.find(x=>x.ma===S.mon);$('gy').textContent=p?`Shop c
 
 const PM=[['Canva','Làm ảnh bìa, poster, slide. Có bản miễn phí.','https://www.canva.com/vi_vn/'],['CapCut','Cắt ghép video ngắn, thêm phụ đề. Có bản miễn phí.','https://www.capcut.com/'],['Microsoft 365','Word, Excel, PowerPoint, gói 12 tháng. Mua ở gian hàng Microsoft Việt Nam trên TikTok Shop.','ms365'],['Bitwarden','Giữ mật khẩu an toàn. Có bản miễn phí.','https://bitwarden.com/'],['VLC','Mở được hầu hết loại video. Miễn phí.','https://www.videolan.org/vlc/']];
 const VE={
-'san-pham':()=>{const cats=['Tất cả',...new Set(D.sp.filter(p=>!p.an).map(p=>p.loai))],R=loc(D.sp,{}).filter(p=>giaSo(p)&&giaSo(p)<=15e4),lc=(o,v)=>o.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');$('app').innerHTML=`<section class="hero"><img class="biah" src="bia-hieu.svg" alt="Linh vật Tiệm Ổ Cắm đeo tai nghe, đang sạc điện thoại và loa"><div class="b hb"><h1>Đồ công nghệ, gia dụng từ ${esc(R[0]?.gia||'')}</h1><p>Chọn món, bấm mua là mở đúng trang sản phẩm trên TikTok Shop hoặc Shopee.</p><input type="search" id="q" placeholder="Tìm nồi chiên, chuột, sạc…" aria-label="Tìm sản phẩm" value="${esc(S.q)}"><button type="button" class="btn het" id="het">Xem tất cả ${loc(D.sp,{}).length} món</button></div></section>
+'san-pham':()=>{const cats=['Tất cả',...new Set(D.sp.filter(p=>!p.an).map(p=>p.loai))],R=loc(D.sp,{}).filter(p=>giaSo(p)&&giaSo(p)<=15e4),lc=(o,v)=>o.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('');$('app').innerHTML=`<section class="hero"><img class="biah" src="bia-hieu.svg" alt="Linh vật Shop bán đồ công nghệ của Thanh đeo tai nghe, đang sạc điện thoại và loa"><div class="b hb"><h1>Đồ công nghệ, gia dụng từ ${esc(R[0]?.gia||'')}</h1><p>Chọn món, bấm mua là mở đúng trang sản phẩm trên TikTok Shop hoặc Shopee.</p><input type="search" id="q" placeholder="Tìm nồi chiên, chuột, sạc…" aria-label="Tìm sản phẩm" value="${esc(S.q)}"><button type="button" class="btn het" id="het">Xem tất cả ${loc(D.sp,{}).length} món</button></div></section>
 <section class="b ke"><div class="kd"><h2>Mới lên ngày ${ngayVN(MOI.ngay)}</h2><span>${MOI.L.length} món</span></div><div class="ray" tabindex="0" aria-label="Món mới lên">${MOI.L.map(the).join('')}</div></section>
 <section class="b re noi"><div class="kd"><h2>Nổi tiếng, bán chạy</h2><span>${noiTieng(D.sp).length} món</span></div><div class="ray" tabindex="0" aria-label="Món nổi tiếng, bán chạy">${noiTieng(D.sp).map(the).join('')}</div></section>
 <section class="b nhom"><h2>Mua theo nhóm</h2><div class="ng">${cats.slice(1).map(c=>{const p=D.sp.find(x=>!x.an&&x.loai===c&&!x.kin&&!x.net)||D.sp.find(x=>!x.an&&x.loai===c);return`<button type="button" data-nhom="${esc(c)}"><span>${anh(p)}</span><b>${esc(c)}</b></button>`}).join('')}</div></section>

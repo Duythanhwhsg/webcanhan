@@ -1,4 +1,4 @@
-# Tiệm Ổ Cắm: cách thêm sản phẩm
+# Shop bán đồ công nghệ của Thanh (tên cũ Tiệm Ổ Cắm): cách thêm sản phẩm
 
 Trang: https://duythanhwhsg.github.io/tiem-o-cam/
 
