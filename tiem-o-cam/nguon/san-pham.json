@@ -2,6 +2,126 @@
  "ngay": "28/12/2026",
  "sp": [
   {
+   "ma": "select4go",
+   "ten": "Loa Anker Soundcore Select 4 Go",
+   "loai": "Âm thanh",
+   "shop": "Anker soundcore Official Store",
+   "mall": false,
+   "id": "1731717369520556631",
+   "link": "",
+   "gia": "515.140đ",
+   "anh": "select4go.jpg",
+   "y": [
+    "Nghe tối đa 20 giờ",
+    "Kháng nước IP67, nổi được trên nước",
+    "Công suất 5W, có dây treo"
+   ],
+   "luu": "Loa cá nhân, không phải loa tiệc.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1202889678/43073858782",
+   "noi": true
+  },
+  {
+   "ma": "boomgo3i",
+   "ten": "Loa Anker Soundcore Boom Go 3i",
+   "loai": "Âm thanh",
+   "shop": "Anker Official Store",
+   "mall": false,
+   "id": "1734525750667346945",
+   "link": "",
+   "gia": "1.320.000đ",
+   "anh": "boomgo3i.jpg",
+   "y": [
+    "Công suất 15W, nghe tối đa 24 giờ",
+    "Kháng nước và bụi IP68",
+    "Sạc được cho điện thoại, có đèn theo nhạc"
+   ],
+   "luu": "Thời gian nghe giảm khi mở to và bật đèn.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/1202889678/46806744172",
+   "noi": true
+  },
+  {
+   "ma": "mp85",
+   "ten": "Loa mini Edifier MP85",
+   "loai": "Âm thanh",
+   "shop": "Edifier Việt Nam",
+   "mall": false,
+   "id": "1729661144811211349",
+   "link": "",
+   "gia": "317.340đ",
+   "anh": "mp85.jpg",
+   "y": [
+    "Nhỏ gọn, nặng khoảng 70g",
+    "Nghe tối đa 8 giờ",
+    "Bluetooth 5.3, có móc treo"
+   ],
+   "luu": "Loa 2,2W, hợp nghe gần.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/395295057/20590504831",
+   "noi": true
+  },
+  {
+   "ma": "mr3",
+   "ten": "Loa kiểm âm Edifier MR3",
+   "loai": "Âm thanh",
+   "shop": "Edifier Việt Nam",
+   "mall": false,
+   "id": "1730748390755043925",
+   "link": "",
+   "gia": "2.140.000đ",
+   "anh": "mr3.jpg",
+   "y": [
+    "Một cặp loa, công suất 18W + 18W",
+    "Bluetooth 5.4, cổng TRS, RCA và AUX",
+    "Có cổng cắm tai nghe"
+   ],
+   "luu": "Trang bán có cả MR3 và MR5, nhớ chọn đúng loại.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/768854461/29359458034",
+   "noi": true
+  },
+  {
+   "ma": "wh700nb",
+   "ten": "Tai nghe chống ồn Edifier WH700NB",
+   "loai": "Âm thanh",
+   "shop": "Edifier Việt Nam",
+   "mall": false,
+   "id": "1729940573579872853",
+   "link": "",
+   "gia": "861.000đ",
+   "anh": "wh700nb.jpg",
+   "y": [
+    "Chống ồn chủ động ANC",
+    "Nghe 68 giờ khi tắt chống ồn, 45 giờ khi bật",
+    "Kết nối 2 thiết bị cùng lúc"
+   ],
+   "luu": "Khác với bản WH700NB Pro.",
+   "them": "2026-12-28",
+   "shopee": "https://shopee.vn/product/395295057/25803865899",
+   "noi": true
+  },
+  {
+   "ma": "r60i",
+   "ten": "Tai nghe chống ồn Soundcore R60i NC",
+   "loai": "Âm thanh",
+   "shop": "Soundcore Vietnam",
+   "mall": false,
+   "id": "1733462550687810859",
+   "link": "",
+   "gia": "622.388đ",
+   "anh": "r60i.jpg",
+   "y": [
+    "Chống ồn chủ động, Bluetooth 6.1",
+    "Nghe 8 giờ khi bật chống ồn, 40 giờ kèm hộp",
+    "Hỗ trợ LDAC"
+   ],
+   "luu": "Hãng còn bán mẫu này với tên P31i.",
+   "them": "2026-12-28",
+   "shopee": "",
+   "noi": true
+  },
+  {
    "ma": "nx30",
    "ten": "Củ sạc Ugreen Nexode 30W 3 cổng",
    "loai": "Sạc và pin",
@@ -18,7 +138,8 @@
    "mall": true,
    "link": "",
    "them": "2026-12-28",
-   "shopee": "https://shopee.vn/product/1454455021/56502939507"
+   "shopee": "https://shopee.vn/product/1454455021/56502939507",
+   "noi": true
   },
   {
    "ma": "x524",
@@ -37,7 +158,9 @@
    "mall": true,
    "link": "",
    "them": "2026-12-28",
-   "shopee": "https://shopee.vn/product/19417109/44314466821"
+   "shopee": "https://shopee.vn/product/19417109/44314466821",
+   "noi": true,
+   "ban": 2200
   },
   {
    "ma": "uno65",
@@ -224,7 +347,9 @@
    "luu": "Loa nhỏ, hợp phòng riêng hoặc mang đi.",
    "them": "2026-12-27",
    "video": "v-jblgo4.mp4",
-   "shopee": "https://shopee.vn/product/64903618/24742782696"
+   "shopee": "https://shopee.vn/product/64903618/24742782696",
+   "noi": true,
+   "ban": 11100
   },
   {
    "ma": "goojodoq",
@@ -426,7 +551,8 @@
    "luu": "Đây là bản không nghe nhạc. Shop là nhà bán lẻ.",
    "them": "2026-12-27",
    "video": "v-garmin165.mp4",
-   "shopee": "https://shopee.vn/product/71005857/25421191720"
+   "shopee": "https://shopee.vn/product/71005857/25421191720",
+   "noi": true
   },
   {
    "ma": "pace4",
@@ -610,7 +736,8 @@
    "luu": "Xem kích thước đệm tai nếu bạn đeo lâu.",
    "them": "2026-12-27",
    "video": "v-max5c.mp4",
-   "shopee": "https://shopee.vn/product/202442663/27614329655"
+   "shopee": "https://shopee.vn/product/202442663/27614329655",
+   "noi": true
   },
   {
    "ma": "rb120",
@@ -631,7 +758,9 @@
    "them": "2026-12-27",
    "video": "v-rb120.mp4",
    "net": true,
-   "kin": true
+   "kin": true,
+   "noi": true,
+   "ban": 66400
   },
   {
    "ma": "kks",

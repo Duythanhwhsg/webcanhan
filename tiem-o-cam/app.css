@@ -119,3 +119,5 @@ article{position:relative}.the{color:inherit;text-decoration:none;display:block}
 @keyframes nhun{0%,100%{transform:none}50%{transform:translateY(-5px)}}
 @keyframes tim{40%{transform:scale(1.3)}70%{transform:scale(.92)}}
 .heart{position:absolute}@media(max-width:759px){.mua{bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
+
+.ban{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--mut)}
