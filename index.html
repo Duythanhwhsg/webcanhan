@@ -1328,6 +1328,30 @@
         .cai-app { padding-top: 76px }
         .trong-app [data-cai], .trong-app .cai-app { display: none }
         @media (max-width:640px) { .tai .btn-tt { margin: 0; width: 100%; justify-content: center; text-align: center } }
+
+        /* Màu chữ: xanh dương, ngọc, hồng, tím, cam */
+        :root { --c1: #1D4ED8; --c2: #0F6E66; --c3: #BE185D; --c4: #6D28D9; --c5: #9A3412 }
+        @media (prefers-color-scheme:dark) { :root:not([data-theme="light"]) { --c1: #8FB4FF; --c2: #5FE0C0; --c3: #FF9CC2; --c4: #C9AEFF; --c5: #FFC06B } }
+        :root[data-theme="dark"] { --c1: #8FB4FF; --c2: #5FE0C0; --c3: #FF9CC2; --c4: #C9AEFF; --c5: #FFC06B }
+        .t1 { color: var(--c1) } .t2 { color: var(--c2) } .t3 { color: var(--c3) } .t4 { color: var(--c4) } .t5 { color: var(--c5) }
+        .t1, .t2, .t3, .t4, .t5 { font-weight: 700; font-style: normal }
+        .hero h1 em { background: linear-gradient(95deg, var(--c1), var(--c4) 55%, var(--c3)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent }
+        #gioi-thieu > h2 { color: var(--c1) }
+        #du-an > h2 { color: var(--c4) }
+        #hanh-trinh > h2 { color: var(--c2) }
+        #kenh > h2 { color: var(--c3) }
+        #so-thich > h2 { color: var(--c5) }
+        .app-card:nth-of-type(5n+1) h3, .timeline li:nth-child(5n+1) h3, .ch:nth-child(5n+1) b, .two .card:nth-child(5n+1) h3 { color: var(--c1) }
+        .app-card:nth-of-type(5n+2) h3, .timeline li:nth-child(5n+2) h3, .ch:nth-child(5n+2) b, .two .card:nth-child(5n+2) h3 { color: var(--c2) }
+        .app-card:nth-of-type(5n+3) h3, .timeline li:nth-child(5n+3) h3, .ch:nth-child(5n+3) b, .two .card:nth-child(5n+3) h3 { color: var(--c3) }
+        .app-card:nth-of-type(5n+4) h3, .timeline li:nth-child(5n+4) h3, .ch:nth-child(5n+4) b, .two .card:nth-child(5n+4) h3 { color: var(--c4) }
+        .app-card:nth-of-type(5n) h3, .timeline li:nth-child(5n) h3, .ch:nth-child(5n) b, .two .card:nth-child(5n) h3 { color: var(--c5) }
+        .gu li:nth-child(1) b { color: var(--c3) }
+        .gu li:nth-child(2) b { color: var(--c4) }
+        .gu li:nth-child(3) b { color: var(--c2) }
+        .gu li:nth-child(4) b { color: var(--c5) }
+        .gu .gu-loi b { display: inline; font-size: inherit }
+        .gu .gu-loi { margin: 24px 0 0; max-width: 46em; line-height: 1.75 }
     </style>
 </head>
 
@@ -1487,8 +1511,7 @@
                 <div>
                     <span class="hi">Xin chào <span class="wave">👋</span></span>
                     <h1>Mình là <em>Duy Thanh</em></h1>
-                    <p class="lead">Sinh viên năm cuối Công nghệ Thông tin tại Đại học Hồng Đức. Mình xây dựng ứng dụng
-                        bảo mật, làm việc với mạng và Linux, và luôn muốn học thêm mỗi ngày.</p>
+                    <p class="lead">Sinh viên năm cuối Công nghệ Thông tin tại Đại học Hồng Đức. Mình xây dựng <b class="t1">ứng dụng bảo mật</b>, làm việc với <b class="t2">mạng và Linux</b>, và luôn muốn <b class="t3">học thêm mỗi ngày</b>.</p>
                     <div class="btns">
                         <a class="btn primary" href="#du-an">Xem dự án</a>
                         <a class="btn soft" href="#lien-he">Liên hệ với mình</a>
@@ -1511,14 +1534,14 @@
                 <h2><img class="sec-ico" src="icons/3d/muc-gioi-thieu.jpg" width="68" height="68" alt="" aria-hidden="true"><span>Về bản thân</span></h2>
                 <div class="about">
                     <div class="card">
-                        <p>Chào bạn, mình là <b>Nguyễn Duy Thanh</b>, sinh năm 2004, sinh viên năm cuối ngành Công nghệ
+                        <p>Chào bạn, mình là <b class="t1">Nguyễn Duy Thanh</b>, sinh năm 2004, sinh viên năm cuối ngành Công nghệ
                             Thông tin, lớp K26B, Trường Đại học Hồng Đức, Thanh Hóa.</p>
-                        <p>Mình thích biến ý tưởng thành sản phẩm dùng được. Đến nay mình đã làm ứng dụng nhắn tin và ký số
+                        <p>Mình thích <b class="t4">biến ý tưởng thành sản phẩm</b> dùng được. Đến nay mình đã làm ứng dụng nhắn tin và ký số
                             PDF trong mạng LAN, app học tiếng Anh, app tử vi, trò chơi và nhiều trang web. Hiện mình tập
-                            trung phát triển app Quản lý nhân sự cho đề tài thực tập.</p>
-                        <p>Mình quan tâm nhiều nhất đến an toàn thông tin, mạng máy tính và phát triển ứng dụng. Ngoài giờ
+                            trung phát triển app <b class="t2">Quản lý nhân sự</b> cho đề tài thực tập.</p>
+                        <p>Mình quan tâm nhiều nhất đến <b class="t3">an toàn thông tin</b>, <b class="t2">mạng máy tính</b> và <b class="t1">phát triển ứng dụng</b>. Ngoài giờ
                             học, mình làm video ngắn chia sẻ mẹo công nghệ và cách phòng tránh lừa đảo qua mạng.</p>
-                        <p>Mình là người kỷ luật, chân thành, làm việc có mục tiêu rõ ràng. Mình mong được thực tập và làm
+                        <p>Mình là người <b class="t5">kỷ luật, chân thành</b>, làm việc có mục tiêu rõ ràng. Mình mong được thực tập và làm
                             việc trong môi trường thực tế để học hỏi và đóng góp.</p>
                     </div>
                     <div class="facts">
@@ -1699,6 +1722,8 @@
                             <span><b>Duy Thanh Mặc đẹp mỗi ngày</b><small>TikTok @thanh.techwear</small><span class="d">Quần áo, phụ kiện công nghệ, đồ gia dụng</span></span></a>
                         <a class="ch" href="https://www.tiktok.com/@manhsuckhoemoingay2236" target="_blank" rel="noopener"><span class="tile" style="background:#010101;color:#fff"><svg width="26" height="26" aria-hidden="true"><use href="#i-tt" /></svg></span>
                             <span><b>Mạnh Sức Khỏe Mỗi Ngày</b><small>TikTok @manhsuckhoemoingay2236</small><span class="d">Sức khỏe và rèn luyện thể chất</span></span></a>
+                        <a class="ch" href="https://www.tiktok.com/@thanh.dev536" target="_blank" rel="noopener"><span class="tile" style="background:#010101;color:#fff"><svg width="26" height="26" aria-hidden="true"><use href="#i-tt" /></svg></span>
+                            <span><b>thanh.dev536</b><small>TikTok @thanh.dev536</small><span class="d">Đánh giá sản phẩm công nghệ</span></span></a>
                         <a class="ch" href="https://www.youtube.com/@thanhnguyenduy7201" target="_blank" rel="noopener"><span class="tile" style="background:#fff;color:#fff"><svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="5" fill="#FF0000" /><path d="M10 8.5v7l6-3.5z" fill="#fff" /></svg></span>
                             <span><b>Thanh Nguyễn duy</b><small>YouTube @thanhnguyenduy7201</small><span class="d">Video của mình trên YouTube</span></span></a>
                     </div>
@@ -1711,32 +1736,30 @@
                     <div class="card">
                         <img class="pop" src="icons/3d/st-ta.webp" alt="" width="120" height="120" loading="lazy">
                         <h3>Rèn luyện sức khỏe</h3>
-                        <p>Mình duy trì thói quen tập thể thao và thể hình tại nhà với kìm bóp tay, dây kháng lực, dây
-                            nhảy, bảng
-                            chống đẩy và tạ đơn. Mình cũng thường xuyên tham gia các hoạt động chạy bộ cộng đồng.</p>
+                        <p>Mình duy trì thói quen tập thể thao và thể hình tại nhà với <b class="t1">kìm bóp tay, dây kháng lực, power twister, dây nhảy, bảng chống đẩy</b> và <b class="t1">tạ đơn</b>. Mình cũng thường xuyên tham gia các hoạt động chạy bộ cộng đồng.</p>
                     </div>
                     <div class="card">
                         <img class="pop" src="icons/3d/st-cay.webp" alt="" width="120" height="120" loading="lazy">
                         <h3>Giá trị của mình</h3>
-                        <p>Sống có mục tiêu, trân trọng gia đình, chân thành, tử tế, lịch sự và không ngừng hoàn thiện
+                        <p>Sống có mục tiêu, <b class="t2">trân trọng gia đình</b>, chân thành, tử tế, lịch sự và không ngừng hoàn thiện
                             bản thân mỗi
                             ngày.</p>
                     </div>
                     <div class="card">
                         <img class="pop" src="icons/3d/st-nhac.webp" alt="" width="120" height="120" loading="lazy">
                         <h3>Sáng tác nhạc</h3>
-                        <p>Mình viết lời và nhạc theo các dòng V-Pop, Ballad, R&amp;B, Lo-fi và Melodic Trap.</p>
+                        <p>Mình viết lời và nhạc theo các dòng <b class="t3">V-Pop, Ballad, R&amp;B, Lo-fi</b> và <b class="t3">Melodic Trap</b>.</p>
                     </div>
                     <div class="card">
                         <img class="pop" src="icons/3d/st-truyen.webp" alt="" width="120" height="120" loading="lazy">
                         <h3>Viết kịch bản truyện</h3>
-                        <p>Mình viết kịch bản anime và truyện: <i>Long Hồn Tái Thế</i>, <i>Hỏa Xa Vô Tận: Sân Ga Tử Thần</i>
-                            và <i>Bức Tranh Cầu Vồng Của Bé Bơ</i>.</p>
+                        <p>Mình viết kịch bản anime và truyện: <i class="t4">Long Hồn Tái Thế</i>, <i class="t4">Hỏa Xa Vô Tận: Sân Ga Tử Thần</i>
+                            và <i class="t4">Bức Tranh Cầu Vồng Của Bé Bơ</i>.</p>
                     </div>
                     <div class="card">
                         <img class="pop" src="icons/3d/st-game.webp" alt="" width="120" height="120" loading="lazy">
                         <h3>Chơi game</h3>
-                        <p>Mình chơi Liên Quân Mobile để giải trí, hay chọn Toro, Natalya, Evita và Florentino.</p>
+                        <p>Mình chơi Liên Quân Mobile để giải trí, hay chọn <b class="t5">Toro, Natalya, Evita, Florentino, Flowborn</b> và <b class="t5">Y’bneth</b>.</p>
                     </div>
                 </div>
             </section>
@@ -1745,6 +1768,10 @@
                 <div class="sk gu">
                     <div class="sk-head"><div><h2>Gu bạn gái</h2><p>Những nét mình quý nhất ở một người con gái.</p></div><img src="icons/3d/gu-tim.webp" alt="" width="200" height="200" loading="lazy"></div>
                     <ul><li><img src="icons/3d/gu-sen.webp" alt="" width="108" height="108" loading="lazy"><div><b>Ngoan hiền</b><small>Hiền lành, lễ phép, nhiều phước báu</small></div></li><li><img src="icons/3d/gu-no.webp" alt="" width="108" height="108" loading="lazy"><div><b>Xinh xắn</b><small>Nhẹ nhàng, điệu đà</small></div></li><li><img src="icons/3d/gu-nha.webp" alt="" width="108" height="108" loading="lazy"><div><b>Chăm ngoan</b><small>Chịu khó, siêng năng</small></div></li><li><img src="icons/3d/st-cay.webp" alt="" width="108" height="108" loading="lazy"><div><b>Biết yêu thương</b><small>Biết chăm sóc và lắng nghe</small></div></li></ul>
+                    <p class="gu-loi">Mình thích một cô gái <b class="t3">hiền lành, ngoan ngoãn</b>, nói năng nhẹ nhàng và lễ phép với mọi người. Bạn ấy
+                        <b class="t4">xinh xắn, có chút điệu đà</b>, <b class="t2">chăm ngoan, chịu khó</b>, biết lắng nghe, biết quan tâm và <b class="t5">yêu thương</b>
+                        người bên cạnh. Nếu bạn ấy còn là người nhiều phước báu thì càng quý. Về phần mình, mình sống chân thành,
+                        tử tế và luôn trân trọng gia đình.</p>
                 </div>
             </section>
 
