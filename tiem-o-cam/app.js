@@ -161,7 +161,7 @@ addEventListener('hashchange',()=>{const ve_=cu.startsWith('#sp-')&&muc()==='san
 ve();
 if(TRONG)document.querySelector('footer').append(Object.assign(document.createElement('a'),{href:'#hoa-hong',className:'chu',textContent:'Dành cho chủ shop: hoa hồng'}));
 // Vừa bấm tải ở trang tải app: vào tiệm luôn, nhắc bước mở file
-{const c=new URLSearchParams(location.search).get('cai'),L={and:'Đang tải. Xong thì kéo thông báo xuống, bấm TiemOCam.apk rồi Cài đặt.',win:'Đang tải. Xong thì mở TiemOCam-Windows.exe, cài xong app tự mở.',mac:'Đang tải. Xong thì mở TiemOCam-macOS.dmg, kéo app vào Applications.',lin:'Đang tải. Xong thì mở file vừa tải để cài.',ios:'Muốn có biểu tượng ở màn hình chính: bấm Chia sẻ, chọn Thêm vào MH chính.'}[c];
+{const c=new URLSearchParams(location.search).get('cai'),L={and:'Đang tải. Xong thì kéo thông báo xuống, bấm TiemOCam.apk rồi Cài đặt.',mac:'Đang tải. Xong thì mở TiemOCam-macOS.dmg, kéo app vào Applications.',lin:'Đang tải. Xong thì mở file vừa tải để cài.',ios:'Muốn có biểu tượng ở màn hình chính: bấm Chia sẻ, chọn Thêm vào MH chính.'}[c];
 if(L){const b=document.createElement('div'),x=document.createElement('button');b.className='cai';b.setAttribute('role','status');b.append(Object.assign(document.createElement('p'),{textContent:L}));x.type='button';x.textContent='Đã hiểu';x.onclick=()=>b.remove();b.append(x);$('app').before(b);history.replaceState(null,'',location.pathname+location.hash)}}
 if('serviceWorker'in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?.(d=>{if(d&&d.cat){Object.assign(S,d);ve()}});
