@@ -26,7 +26,7 @@
    "loai": "Sạc và pin",
    "shop": "Ugreen Việt Nam",
    "id": "1732271608347067444",
-   "gia": "312.550đ",
+   "gia": "313.109đ",
    "anh": "x524.jpg",
    "y": [
     "Một cổng USB-C, tối đa 45W",
@@ -34,7 +34,7 @@
     "Shop ghi bảo hành 18 tháng, 1 đổi 1"
    ],
    "luu": "Trang bán gộp cả X524 45W và X614 65W, bạn chọn đúng phân loại.",
-   "mall": false,
+   "mall": true,
    "link": "",
    "them": "2026-12-28",
    "shopee": "https://shopee.vn/product/19417109/44314466821"
@@ -214,7 +214,7 @@
    "mall": true,
    "id": "1730352510994778705",
    "link": "",
-   "gia": "1.190.000đ",
+   "gia": "1.242.973đ",
    "anh": "jbl.jpg",
    "y": [
     "Nghe tối đa 7 giờ, sạc 3 giờ",
@@ -263,7 +263,8 @@
    ],
    "luu": "Xem kích thước có hợp tay không trước khi chọn.",
    "them": "2026-12-27",
-   "video": "v-m348.mp4"
+   "video": "v-m348.mp4",
+   "shopee": "https://shopee.vn/product/127666515/56713749370"
   },
   {
    "ma": "ch520",
@@ -616,10 +617,10 @@
    "ten": "Loa Bluetooth Robot RB120S 15W",
    "loai": "Âm thanh",
    "shop": "Robot Vietnam",
-   "mall": false,
+   "mall": true,
    "id": "1731585689970706465",
    "link": "",
-   "gia": "497.939đ",
+   "gia": "586.373đ",
    "anh": "rb120.jpg",
    "y": [
     "Công suất 15W, kháng nước IPX7",
