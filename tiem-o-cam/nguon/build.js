@@ -11,4 +11,6 @@ for(const p of D.sp){const t=p.ma||p.ten;
  if(!p.anh||!fs.existsSync(path.join(g,p.anh)))loi.push(t+': thiếu ảnh '+p.anh);if(p.video&&!fs.existsSync(path.join(g,p.video)))loi.push(t+': thiếu video');
  if(!/^\d{4}-\d\d-\d\d$/.test(p.them||''))loi.push(t+': them phải là YYYY-MM-DD');}
 if(loi.length){console.error(loi.join('\n'));process.exit(1)}
+// Mã phiên bản: đổi khi món hoặc giao diện đổi, app nhìn mã này để hiện nút Cập nhật
+D.v=require('crypto').createHash('sha1').update(['app.js','app.css'].map(f=>fs.readFileSync(path.join(g,f),'utf8')).join('')+JSON.stringify(D)).digest('hex').slice(0,10);
 fs.writeFileSync(path.join(g,'index.html'),trang(D).replace('<meta charset="utf-8">',m=>m+CHUYEN));console.log('OK',D.sp.filter(p=>!p.an).length,'món');

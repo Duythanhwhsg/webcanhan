@@ -143,3 +143,9 @@ article{position:relative}.the{color:inherit;text-decoration:none;display:block}
 @media(max-width:420px){.ke .kd h2,.re h2{font-size:20px}.kd h2 small{display:block;margin:2px 0 0;font-size:14px}}
 
 .cap[hidden]{display:none}.cr{padding-top:28px}.cr .mut{margin:4px 0 0;font-size:15px}.cr .ray article{flex-basis:200px}.cr{padding-bottom:28px}
+.cn-b{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;max-width:520px;margin:auto;flex-wrap:wrap;align-items:center;box-shadow:0 10px 30px -8px #0009;animation:cn .28s cubic-bezier(.2,.9,.3,1)}.cn-b p{flex:1 1 200px}@media(min-width:760px){.cn-b{bottom:24px}}@keyframes cn{from{transform:translateY(24px);opacity:0}}
+.cai .cn-n{--canh:#c08f0c;background:linear-gradient(#ffe07a,#ffc61f);color:#2b1a18}.cai .cn-x{background:none;color:inherit;box-shadow:none;text-decoration:underline;font-weight:600}
+.trongapp .tai.cn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font-family:inherit}.tai.cn.co{background:linear-gradient(#fff,#ffe9a8);animation:rung 1.6s 2}@keyframes rung{0%,60%,100%{transform:none}10%,30%{transform:rotate(-3deg)}20%,40%{transform:rotate(3deg)}}
+.cai.cn-b{background:#2b1a18;color:#fff;border:2px solid #ffd34d;border-radius:18px;padding:16px;gap:12px}.cn-b p{font-size:17px}.cn-b .cn-n{flex:1 1 150px;min-height:52px;font-size:17px}.cn-b .cn-x{color:#ffe9a8}
+.tai.cn{position:relative}.tai.cn.co::after{content:attr(data-so);position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;border-radius:12px;background:#2b1a18;color:#fff;border:2px solid #fff;font-size:13px;line-height:20px;text-align:center}
+@media(max-width:400px){.tai.cn{padding:0 12px;font-size:14px}}
