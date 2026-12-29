@@ -27,6 +27,147 @@
    "chiase": "https://vt.tiktok.com/ZS9mMWpdrYkh7-hgxQK/"
   },
   {
+   "ma": "tranr19",
+   "ten": "Tai nghe có dây Tranyoo R19",
+   "loai": "Âm thanh",
+   "shop": "TRANYOO VIETNAM",
+   "mall": true,
+   "id": "",
+   "link": "",
+   "shopee": "https://shopee.vn/product/1511559893/44971041261",
+   "gia": "99.000đ",
+   "anh": "tranr19.jpg",
+   "y": [
+    "Dáng nửa tai, có mic đàm thoại",
+    "Có loại đầu 3.5mm và Type-C",
+    "Dây dài 1,2 mét"
+   ],
+   "luu": "Giá từ 99.000đ đến 148.000đ tùy loại. Chọn đúng đầu cắm của máy bạn.",
+   "them": "2026-12-29",
+   "nguongia": "Shopee",
+   "kin": true
+  },
+  {
+   "ma": "tranm26",
+   "ten": "Tai nghe Bluetooth Tranyoo M26",
+   "loai": "Âm thanh",
+   "shop": "TRANYOO VIETNAM",
+   "mall": false,
+   "id": "1731535694183237174",
+   "link": "",
+   "shopee": "https://shopee.vn/product/1511559893/29181950927",
+   "gia": "268.999đ",
+   "anh": "tranm26.jpg",
+   "y": [
+    "Bluetooth 5.3, cổng sạc Type-C",
+    "Hãng ghi nghe khoảng 5 giờ mỗi lần sạc",
+    "Có 4 màu"
+   ],
+   "luu": "Mức giảm ồn 48dB là số hãng công bố. Shopee đang bán 309.000đ.",
+   "them": "2026-12-29",
+   "kin": true
+  },
+  {
+   "ma": "tranm01",
+   "ten": "Tai nghe Bluetooth Tranyoo M01",
+   "loai": "Âm thanh",
+   "shop": "TRANYOO VIETNAM",
+   "mall": false,
+   "id": "1732624985399068214",
+   "link": "",
+   "shopee": "",
+   "gia": "308.999đ",
+   "anh": "tranm01.jpg",
+   "y": [
+    "Bluetooth 6.0, màng loa 13mm",
+    "Khoảng 6 giờ, thêm hộp tới 32 giờ",
+    "Có app chỉnh âm và tìm tai nghe"
+   ],
+   "luu": "Thời lượng pin là số nhà bán công bố, dùng thật tùy âm lượng.",
+   "them": "2026-12-29"
+  },
+  {
+   "ma": "tranm31",
+   "ten": "Tai nghe đeo cổ Tranyoo M31",
+   "loai": "Âm thanh",
+   "shop": "TRANYOO VIETNAM",
+   "mall": false,
+   "id": "1733250374922044982",
+   "link": "",
+   "shopee": "https://shopee.vn/product/1511559893/46551641055",
+   "gia": "318.999đ",
+   "anh": "tranm31.jpg",
+   "y": [
+    "Bluetooth 5.4, pin 1500mAh",
+    "Nối cùng lúc 2 thiết bị",
+    "Có khe thẻ nhớ, sạc Type-C"
+   ],
+   "luu": "Pin 300 giờ là số hãng công bố. Shopee đang bán 352.000đ.",
+   "them": "2026-12-29",
+   "kin": true
+  },
+  {
+   "ma": "tranus8",
+   "ten": "Củ sạc nhanh Tranyoo US8 một cổng Type-C",
+   "loai": "Sạc và pin",
+   "shop": "TRANYOO VIETNAM",
+   "mall": true,
+   "id": "",
+   "link": "",
+   "shopee": "https://shopee.vn/product/1511559893/43576142508",
+   "gia": "340.000đ",
+   "anh": "tranus8.jpg",
+   "y": [
+    "Một cổng Type-C, công nghệ GaN",
+    "Hỗ trợ chuẩn sạc PD 3.1, PPS",
+    "Có loại kèm cáp"
+   ],
+   "luu": "Tên tin ghi 100W, thân máy ghi 120W. Có 9 phân loại, xem kỹ giá và cáp đi kèm.",
+   "them": "2026-12-29",
+   "nguongia": "Shopee"
+  },
+  {
+   "ma": "tranb17",
+   "ten": "Loa Bluetooth Tranyoo B17 30W",
+   "loai": "Âm thanh",
+   "shop": "TRANYOO VN Accessories",
+   "mall": false,
+   "id": "1734726009664276182",
+   "link": "",
+   "shopee": "",
+   "gia": "704.379đ",
+   "anh": "tranb17.jpg",
+   "y": [
+    "Bluetooth 5.4, hai loa 52mm",
+    "Có đèn LED nhiều màu",
+    "Có dây xách mang đi"
+   ],
+   "luu": "Hãng không ghi chuẩn chống nước ở phần đã xem, nên tránh để loa bị ướt.",
+   "them": "2026-12-29",
+   "kin": true
+  },
+  {
+   "ma": "tranrce",
+   "ten": "Bộ sạc GaN Tranyoo RCE-10002 100W 4 cổng",
+   "loai": "Sạc và pin",
+   "shop": "TRANYOO VIETNAM",
+   "mall": true,
+   "id": "",
+   "link": "",
+   "shopee": "https://shopee.vn/product/1511559893/55003030219",
+   "gia": "834.000đ",
+   "anh": "tranrce.jpg",
+   "y": [
+    "3 cổng Type-C và 1 cổng USB-A",
+    "Tối đa 100W, sạc được laptop",
+    "Kèm cáp Type-C 1,2 mét"
+   ],
+   "luu": "100W là mức tối đa, cắm nhiều máy thì công suất chia ra. Giá này đã trừ mã giảm của Shopee.",
+   "them": "2026-12-29",
+   "nguongia": "Shopee",
+   "kin": true
+  },
+  {
    "ma": "dreameglory",
    "bo": "ronaldo",
    "ten": "Máy sấy tóc Dreame Hair Glory Standard",
